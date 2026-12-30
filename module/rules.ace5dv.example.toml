@@ -1,0 +1,35 @@
+# Example drop-in preset: copy to /data/adb/reqvfs/rules.d/ace5dv.toml
+# Lets RequiemVFS Tier 0 manage Ace5DVMOD odm.img + upperdir natively (no second VFS LKM needed!)
+
+[modules.Ace5DVMOD]
+backend = "vfs-erofs"
+image = "/data/adb/modules/Ace5DVMOD/odm.img"
+upper_dir = "/data/adb/modules/Ace5DVMOD/upperdir"
+target_root = "/odm"
+stock_times = true
+opaque = [
+  "etc/camera/config",
+  "lib64/camera",
+  "etc/devices_config",
+  "etc/sensor",
+  "etc/permissions",
+  "etc/temperature_profile",
+  "firmware/fastchg"
+]
+
+[modules.Ace5DVMOD.selinux_fallback]
+odm/etc = "u:object_r:vendor_configs_file:s0"
+odm/firmware = "u:object_r:vendor_configs_file:s0"
+default = "u:object_r:vendor_file:s0"
+
+[modules.Ace5DVMOD.restart]
+packages = ["com.oplus.camera"]
+services = [
+  "cameraserver",
+  "*camera*provider*",
+  "*camerahalserver*",
+  "vendor.camera*",
+  "oplus.camera*",
+  "vendor.oplus.camera*",
+  "*cammidas*"
+]

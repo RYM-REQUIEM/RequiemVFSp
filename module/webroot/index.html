@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#000000">
+    <style id="boot-splash-style">
+      #boot-splash{position:fixed;inset:0;z-index:2147483647;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:22px;background:#000;color:#f2f4ec;opacity:1;visibility:visible;transition:opacity .42s ease,visibility .42s ease;overflow:hidden;font-family:system-ui,-apple-system,sans-serif}
+      #boot-splash:before{content:"";position:absolute;width:76vw;height:76vw;max-width:420px;max-height:420px;border-radius:50%;background:radial-gradient(circle,rgba(var(--boot-pulse-rgb,26,140,255),.55),rgba(var(--boot-pulse-rgb,26,140,255),0) 70%);animation:bootGlow 2.2s ease-in-out infinite alternate}
+      #boot-splash .boot-mark{position:relative;width:44px;height:44px;display:grid;place-items:center}
+      #boot-splash .boot-mark:before{content:"";box-sizing:border-box;width:44px;height:44px;border:3px solid rgba(238,244,235,.14);border-top-color:#fff;border-right-color:#fff;border-radius:50%;animation:bootSpin .9s linear infinite}
+      #boot-splash .boot-title{position:relative;font-size:17px;font-weight:700;letter-spacing:.2px}
+      #boot-splash .boot-phrase{position:relative;min-height:18px;max-width:290px;text-align:center;font-size:12.5px;font-style:italic;line-height:1.4;color:rgba(242,244,236,.64);opacity:0;transition:opacity .42s ease}
+      #boot-splash .boot-phrase.show{opacity:1}
+      #boot-splash .boot-track{position:relative;width:116px;height:3px;border-radius:9px;background:rgba(255,255,255,.12);overflow:hidden}
+      #boot-splash .boot-track:after{content:"";position:absolute;inset:0;width:42%;border-radius:9px;background:#fff;box-shadow:0 0 12px rgba(255,255,255,.55);animation:bootSweep 1.25s ease-in-out infinite}
+      body.app-ready #boot-splash{opacity:0;visibility:hidden;pointer-events:none}
+      @keyframes bootSpin{to{transform:rotate(360deg)}}
+      @keyframes bootSweep{0%{transform:translateX(-120%)}100%{transform:translateX(290%)}}
+      @keyframes bootGlow{from{transform:scale(.75);opacity:.3}to{transform:scale(1.3);opacity:1}}
+      @media(prefers-reduced-motion:reduce){#boot-splash *,#boot-splash:before{animation-duration:2.8s!important}}
+    </style>
+    <!-- THEME_START -->
+    <script>(function(){try{var c=JSON.parse(localStorage.getItem('reqvfs_theme_boot_cache_v1')||'null');if(!c)return;var h=c.pulseHex||(c.uiStyle==='m3e'?'#8A74F9':'#1A8CFF');var m=/^#?([0-9a-f]{6})$/i.exec(h||'');if(!m)return;var n=parseInt(m[1],16);document.documentElement.style.setProperty('--boot-pulse-rgb',((n>>16)&255)+','+((n>>8)&255)+','+(n&255));}catch(_){}})();</script>
+    <!-- THEME_END -->
+    <title>RequiemVFS</title>
+    <link rel="stylesheet" href="modules/app.css">
+    <!-- THEME_START -->
+    <link rel="stylesheet" href="modules/theme/theme.css">
+    <link rel="stylesheet" href="modules/theme/theme-m3e.css">
+    <link rel="stylesheet" href="modules/theme/theme-coui.css">
+    <!-- THEME_END -->
+    <link rel="stylesheet" href="modules/reqvfs-extra.css">
+</head>
+<body class="app-loading ui-coui-17">
+    <div id="boot-splash" role="status" aria-live="polite" aria-label="RequiemVFS">
+      <div class="boot-mark" aria-hidden="true"></div>
+      <div class="boot-title">RequiemVFS</div>
+      <div class="boot-phrase" id="boot-phrase" aria-hidden="true"></div>
+      <div class="boot-track" aria-hidden="true"></div>
+    </div>
+
+    <div class="app-custom-bg" id="app-custom-bg"><div id="app-custom-bg-media" class="app-custom-bg-media"></div></div>
+    <div class="beta-fullscreen-bg" id="beta-fullscreen-bg"></div>
+    <div id="dropdown-backdrop" class="dropdown-backdrop" onclick="ReqvfsApp.closeAllDropdowns()"></div>
+
+    <!-- Universal Confirm/Alert Dialog -->
+    <div id="universal-dialog" class="scrim" onclick="if(event.target===this)ReqvfsApp.closeDialog()">
+        <div class="glass-dialog">
+            <h3 class="dialog-title" id="ud-title">...</h3>
+            <p class="dialog-text" id="ud-text">...</p>
+            <div class="dialog-actions">
+                <button id="ud-cancel" class="has-ripple" style="color: var(--md-sys-color-on-background); display: none;"><span class="lbl" data-i18n="btn_cancel">Отмена</span></button>
+                <button id="ud-confirm" class="has-ripple primary"><span class="lbl" data-i18n="btn_ok">ОК</span></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Developer Profile Dialog (ported from MasterBuilder) -->
+    <div id="dev-dialog" class="scrim" onclick="if(event.target===this)closeDevModal()">
+        <div class="glass-dialog rq-dev-dialog" onclick="event.stopPropagation()">
+            <div class="rq-dev-head">
+                <div id="dev-pop-avatar" class="dev-pop-avatar" aria-hidden="true"></div>
+                <h3 id="dev-pop-name" class="dialog-title" style="margin:0;font-size:20px;">Name</h3>
+                <div>
+                    <span id="dev-pop-role" class="dev-role-badge">Role</span>
+                </div>
+            </div>
+            <p id="dev-pop-desc" class="dialog-text rq-dev-desc">Desc</p>
+            <div class="dialog-actions" style="justify-content:center;gap:10px;">
+                <button type="button" id="dev-pop-close" class="has-ripple" onclick="closeDevModal()"><span class="lbl" data-i18n="btn_close">Закрыть</span></button>
+                <button type="button" id="dev-pop-github" class="has-ripple primary"><span class="lbl">GitHub</span></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Operation Log Dialog -->
+    <div id="operation-dialog" class="scrim" onclick="if(event.target===this && document.getElementById('op-close').style.display!=='none')ReqvfsApp.closeOpDialog()">
+        <div class="glass-dialog operation-dialog">
+            <h3 class="dialog-title" id="op-title">RequiemVFS</h3>
+            <div class="reboot-progress-track" style="margin: 8px 0 10px 0;">
+                <div class="reboot-progress-fill" id="op-progress" style="width: 35%;"></div>
+            </div>
+            <div id="op-status" class="operation-status" data-i18n="op_running">Выполнение…</div>
+            <pre id="op-log" class="operation-log"></pre>
+            <div id="operation-dialog-actions" class="operation-dialog-actions" style="display:flex;">
+                <button id="op-close" class="has-ripple primary" onclick="ReqvfsApp.closeOpDialog()">
+                    <span class="lbl" data-i18n="btn_close">Закрыть</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Raw TOML Editor Dialog -->
+    <div id="toml-dialog" class="scrim" onclick="if(event.target===this)ReqvfsApp.closeTomlEditor()">
+        <div class="glass-dialog" style="max-width: 520px; width: 92vw;">
+            <h3 class="dialog-title">/data/adb/reqvfs/config.toml</h3>
+            <textarea id="toml-editor-area" class="rq-toml-area" spellcheck="false"></textarea>
+            <div class="dialog-actions" style="margin-top: 12px;">
+                <button class="has-ripple" onclick="ReqvfsApp.closeTomlEditor()"><span class="lbl" data-i18n="btn_cancel">Отмена</span></button>
+                <button class="has-ripple primary" onclick="ReqvfsApp.saveRawToml()"><span class="lbl" data-i18n="btn_save">Сохранить</span></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div id="rq-toast" class="rq-toast" role="status" aria-live="polite"></div>
+
+    <!-- VIEW 1: HOME (adapted from MasterBuilder #view-mount) -->
+    <div id="view-mount" class="view active">
+        <div class="page-header" style="display:flex;align-items:center;justify-content:space-between;">
+            <h1 class="page-title" data-i18n="nav_home">Главная</h1>
+            <button type="button" class="rq-icon-btn has-ripple" onclick="ReqvfsApp.refreshAll(true)" data-i18n-title="btn_refresh" title="Обновить">
+                <svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg>
+            </button>
+        </div>
+
+        <div class="split-card" id="main-split-card" data-theme-el="mount-hero" data-theme-label="Главная карточка">
+            <div class="split-card-top with-text rq-hero-compact" id="main-split-top">
+                <div id="main-card-media" class="card-media-layer" style="display:none;"></div>
+                <div class="version-badge-container">
+                    <div class="version-badge"><span data-i18n="version_label">Версия</span>: <span id="module-version-badge">v1.0.0</span></div>
+                    <div class="card-beta-badge" id="rq-hero-phase">Готов</div>
+                </div>
+
+                <div class="card-hero-brand rq-compact-brand" id="mount-brand-box">
+                    <div class="rq-hero-title-col">
+                        <div class="rq-hero-app-title" data-i18n="app_name">RequiemVFS</div>
+                        <div class="card-hero-os rq-compact-os" id="rq-hero-tier">Tier 0A • Built-in</div>
+                    </div>
+                </div>
+
+                <div class="rq-hero-pills">
+                    <span class="rq-hero-pill" id="rq-hero-kmi">KMI: —</span>
+                    <span class="rq-hero-pill" id="rq-hero-epoch">Epoch: —</span>
+                    <span class="rq-hero-pill" id="rq-hero-root">Root: —</span>
+                </div>
+            </div>
+        </div>
+
+        <div id="rq-demo-banner" class="rq-demo-banner">
+            <svg class="rq-btn-ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            <span data-i18n="demo_banner">Режим предпросмотра (mock KSU)</span>
+        </div>
+
+        <div class="splash-card rq-splash-card" id="splash-card" data-theme-el="mount-splash" data-theme-label="Сплеш" role="button" tabindex="0" onclick="if(window.nextSplashQuote)window.nextSplashQuote()">
+            <span class="rq-splash-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            </span>
+            <span class="splash-text" id="splash-quote-text">«Никакого демона. Только чистый VFS.»</span>
+        </div>
+
+        <section id="rq-guard-alert" class="rq-alert-card">
+            <div class="rq-alert-title" id="rq-guard-title">Безопасный режим</div>
+            <div class="rq-alert-desc" id="rq-guard-desc"></div>
+            <div>
+                <button type="button" class="rq-btn danger sm has-ripple" onclick="ReqvfsApp.resetGuard()">
+                    <svg class="rq-btn-ico" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9.5 12l1.8 1.8L15 10"/></svg>
+                    <span data-i18n="guard_reset">Сбросить защиту</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- Unified Stats Card (styled like Environment & Capabilities) -->
+        <div class="unified-info-card rq-card" data-theme-el="mount-stats-card" data-theme-label="Статистика">
+            <div class="rq-card-head">
+                <h3 class="rq-card-title" data-i18n="card_stats">Статистика</h3>
+            </div>
+            <div class="info-row rq-info-row">
+                <span class="system-icon rq-info-icon icon-overlay" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12h6M9 16h4"/></svg></span>
+                <span class="info-label" data-i18n="stat_rules">Правила</span>
+                <span class="info-val" id="st-rules">0</span>
+            </div>
+            <div class="info-divider"></div>
+            <div class="info-row rq-info-row">
+                <span class="system-icon rq-info-icon icon-susfs" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 6a2 2 0 0 1 2-2h5l2 3h7a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/><line x1="9" y1="14" x2="15" y2="14"/></svg></span>
+                <span class="info-label" data-i18n="stat_opaque">Opaque</span>
+                <span class="info-val" id="st-opaque">0</span>
+            </div>
+            <div class="info-divider"></div>
+            <div class="info-row rq-info-row">
+                <span class="system-icon rq-info-icon icon-erofs" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="12" r="2.5"/><path d="M5.5 12A6.5 6.5 0 0 1 12 5.5M18.5 12a6.5 6.5 0 0 1-6.5 6.5"/></svg></span>
+                <span class="info-label" data-i18n="stat_pools">Пулы EROFS</span>
+                <span class="info-val" id="st-pools">0</span>
+            </div>
+            <div class="info-divider"></div>
+            <div class="info-row rq-info-row">
+                <span class="system-icon rq-info-icon icon-selinux" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2 4 5v6q0 7 8 11 8-4 8-11V5Z"/><circle cx="12" cy="11" r="2.5"/></svg></span>
+                <span class="info-label" data-i18n="stat_uids">UID в изоляции</span>
+                <span class="info-val" id="st-uids">0</span>
+            </div>
+            <div class="info-divider"></div>
+            <div class="info-row rq-info-row">
+                <span class="system-icon rq-info-icon icon-loop" aria-hidden="true"><svg viewBox="0 0 24 24"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg></span>
+                <span class="info-label" data-i18n="stat_lookup">Переходы</span>
+                <span class="info-val" id="st-lookup">0</span>
+            </div>
+            <div class="info-divider"></div>
+            <div class="info-row rq-info-row">
+                <span class="system-icon rq-info-icon icon-cycles" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><polyline points="14 2 14 8 20 8"/></svg></span>
+                <span class="info-label" data-i18n="stat_open">Открытия</span>
+                <span class="info-val" id="st-open">0</span>
+            </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="unified-info-card rq-card" data-theme-el="mount-actions" data-theme-label="Быстрые действия">
+            <div class="rq-card-head">
+                <h3 class="rq-card-title" data-i18n="card_actions">Быстрые действия</h3>
+            </div>
+            <div class="rq-actions-grid">
+                <button type="button" class="rq-btn primary has-ripple" onclick="ReqvfsApp.runDoctor()">
+                    <svg class="rq-btn-ico" viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+                    <span data-i18n="act_doctor">Диагностика</span>
+                </button>
+                <button type="button" class="rq-btn has-ripple" onclick="ReqvfsApp.runDryRun()">
+                    <svg class="rq-btn-ico" viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+                    <span data-i18n="act_dryrun">План проверки</span>
+                </button>
+                <button type="button" class="rq-btn has-ripple" onclick="ReqvfsApp.runProbeRefresh()">
+                    <svg class="rq-btn-ico" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg>
+                    <span data-i18n="act_probe_refresh">Пересканировать</span>
+                </button>
+                <button type="button" class="rq-btn danger has-ripple" onclick="ReqvfsApp.confirmClear()">
+                    <svg class="rq-btn-ico" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>
+                    <span data-i18n="act_clear">Очистить правила</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Environment Info (with MasterBuilder colored .system-icon badges) -->
+        <div class="unified-info-card rq-card" data-theme-el="mount-info-card" data-theme-label="Среда и возможности">
+            <div class="rq-card-head">
+                <h3 class="rq-card-title" data-i18n="card_env">Среда и возможности</h3>
+            </div>
+            <div class="info-row rq-info-row">
+                <span class="system-icon rq-info-icon icon-kernel" aria-hidden="true">
+                    <svg viewBox="0 0 32 32">
+                        <g fill="currentColor" stroke="none" fill-rule="evenodd">
+                            <path d="M16 1c-4.2 0-6.5 3.1-6.5 7.1 0 5-6.2 8.6-5.3 14.2l3.8-.9L12 28q4 1.1 8 0l4-6.6 3.8.9c.9-5.6-5.3-9.2-5.3-14.2C22.5 4.1 20.2 1 16 1ZM13 12q3 2.8 6 0c1.3 3.6 4.1 6 3 10.1-1.6 5.2-10.4 5.2-12 0C8.9 18 11.7 15.6 13 12ZM11.9 8a1.8 2.5 0 1 0 3.6 0 1.8 2.5 0 1 0-3.6 0Zm4.6 0a1.8 2.5 0 1 0 3.6 0 1.8 2.5 0 1 0-3.6 0Z"/>
+                            <ellipse cx="14" cy="8.5" rx=".8" ry="1.25"/><ellipse cx="18" cy="8.5" rx=".8" ry="1.25"/>
+                        </g>
+                        <path d="M12.5 10.8Q16 8 19.5 10.8L16 13Z M7 21l-2 2.6-2 .7.2 3.4 7 2.2q3 .7 2.2-2L9 22q-.9-1.5-2-1Zm18 0 2 2.6 2 .7-.2 3.4-7 2.2q-3 .7-2.2-2L23 22q.9-1.5 2-1Z"/>
+                    </svg>
+                </span>
+                <span class="info-label" data-i18n="env_kernel">Ядро / KMI</span>
+                <span class="info-val" id="env-kernel">—</span>
+            </div>
+            <div class="info-divider"></div>
+            <div class="info-row rq-info-row">
+                <span class="system-icon rq-info-icon icon-root" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2 4 5v6q0 7 8 11 8-4 8-11V5ZM8.5 11.5l2.5 2.6 4.8-5"/></svg></span>
+                <span class="info-label" data-i18n="env_root">Платформа root</span>
+                <span class="info-val" id="env-root">—</span>
+            </div>
+            <div class="info-divider"></div>
+            <div class="info-row rq-info-row">
+                <span class="system-icon rq-info-icon icon-selinux" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span>
+                <span class="info-label" data-i18n="env_selinux">SELinux</span>
+                <span class="info-val" id="env-selinux">—</span>
+            </div>
+            <div class="info-divider"></div>
+            <div class="info-row rq-info-row">
+                <span class="system-icon rq-info-icon icon-susfs" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/><line x1="1" y1="1" x2="23" y2="23"/></svg></span>
+                <span class="info-label" data-i18n="env_susfs">SUSFS</span>
+                <span class="info-val" id="env-susfs">—</span>
+            </div>
+            <div class="info-divider"></div>
+            <div class="info-row rq-info-row">
+                <span class="system-icon rq-info-icon icon-erofs" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="12" r="2.5"/><path d="M5.5 12A6.5 6.5 0 0 1 12 5.5M18.5 12a6.5 6.5 0 0 1-6.5 6.5"/></svg></span>
+                <span class="info-label" data-i18n="env_erofs">Профиль EROFS</span>
+                <span class="info-val" id="env-erofs">—</span>
+            </div>
+            <div class="info-divider"></div>
+            <div class="info-row rq-info-row">
+                <span class="system-icon rq-info-icon icon-overlay" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg></span>
+                <span class="info-label" data-i18n="env_overlay">OverlayFS / fsopen</span>
+                <span class="info-val" id="env-overlay">—</span>
+            </div>
+            <div class="info-divider"></div>
+            <div class="info-row rq-info-row">
+                <span class="system-icon rq-info-icon icon-loop" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"/><path d="M8 12h8"/><path d="M12 8v8"/></svg></span>
+                <span class="info-label" data-i18n="env_stealth_loop">Скрытие loop</span>
+                <span class="info-val" id="env-stealth-loop">—</span>
+            </div>
+            <div class="info-divider"></div>
+            <div class="info-row rq-info-row">
+                <span class="system-icon rq-info-icon icon-avc" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></span>
+                <span class="info-label" data-i18n="env_stealth_avc">Зонд SELinux AVC</span>
+                <span class="info-val" id="env-stealth-avc">—</span>
+            </div>
+            <div class="info-divider"></div>
+            <div class="info-row rq-info-row">
+                <span class="system-icon rq-info-icon icon-size" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 14l3-10h12l3 10v4q0 2-2 2H5q-2 0-2-2ZM3 14h18M6 17h1m3 0h1"/></svg></span>
+                <span class="info-label" data-i18n="env_partitions">Разделы</span>
+                <span class="info-val" id="env-partitions">—</span>
+            </div>
+            <div class="info-divider"></div>
+            <div class="info-row rq-info-row">
+                <span class="system-icon rq-info-icon icon-cycles" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 10a8 8 0 1 0-2 8M20 5v5h-5m-3-3v5l3 2"/></svg></span>
+                <span class="info-label" data-i18n="env_epoch">Epoch (RCU)</span>
+                <span class="info-val" id="env-epoch">—</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- VIEW 2: MODULES & UID ISOLATION (adapted from MasterBuilder #view-updater) -->
+    <div id="view-updater" class="view">
+        <div class="page-header" style="display:flex;align-items:center;justify-content:space-between;">
+            <h1 class="page-title" data-i18n="nav_modules">Модули</h1>
+            <button type="button" class="rq-icon-btn has-ripple" onclick="ReqvfsApp.refreshModulesAndUids(true)" data-i18n-title="btn_refresh" title="Обновить">
+                <svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg>
+            </button>
+        </div>
+
+        <div class="unified-info-card rq-card" data-theme-el="modules-card" data-theme-label="Монтируемые модули">
+            <div class="rq-card-head">
+                <h3 class="rq-card-title" data-i18n="card_modules">Монтируемые модули</h3>
+            </div>
+            <div class="rq-actions-grid" style="margin-bottom: 12px;">
+                <button type="button" class="rq-btn primary sm has-ripple" onclick="ReqvfsApp.packAll()">
+                    <svg class="rq-btn-ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="12" r="2.5"/><path d="M5.5 12A6.5 6.5 0 0 1 12 5.5M18.5 12a6.5 6.5 0 0 1-6.5 6.5"/></svg>
+                    <span data-i18n="modules_pack_all">Упаковать все</span>
+                </button>
+                <button type="button" class="rq-btn danger sm has-ripple" onclick="ReqvfsApp.confirmSoftReboot()">
+                    <svg class="rq-btn-ico" viewBox="0 0 24 24"><path d="M18.36 6.64a9 9 0 1 1-12.73 0"/><line x1="12" y1="2" x2="12" y2="12"/></svg>
+                    <span data-i18n="modules_soft_reboot">Сброс VFS</span>
+                </button>
+            </div>
+            <div id="rq-mod-list" class="rq-mod-list"></div>
+        </div>
+
+        <div class="unified-info-card rq-card" data-theme-el="uids-card" data-theme-label="Изоляция UID">
+            <div class="rq-card-head">
+                <h3 class="rq-card-title" data-i18n="card_uids">Изоляция UID (Bloom-фильтр)</h3>
+                <button type="button" class="rq-btn danger sm has-ripple" onclick="ReqvfsApp.confirmUidClear()">
+                    <svg class="rq-btn-ico" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>
+                    <span data-i18n="uid_clear">Очистить</span>
+                </button>
+            </div>
+            <p class="rq-card-sub" data-i18n="uid_desc">Изолированные UID не видят VFS-подмен (банки, античиты, Google Pay).</p>
+
+            <div class="rq-setting-row" style="padding-top: 0;">
+                <div class="rq-setting-label">
+                    <span class="rq-setting-title" data-i18n="uid_isolated_toggle">Блокировать isolated UID</span>
+                    <span class="rq-setting-sub" data-i18n="uid_isolated_sub">Авто-изоляция isolated-процессов Android</span>
+                </div>
+                <label class="rq-switch">
+                    <input type="checkbox" id="uid-isolated-switch" onchange="ReqvfsApp.toggleIsolatedUids(this.checked)">
+                    <span class="rq-switch-track"></span>
+                </label>
+            </div>
+
+            <div class="rq-uid-add" style="margin-top: 12px;">
+                <input type="number" id="rq-uid-input" class="rq-input" min="0" max="999999" inputmode="numeric" data-i18n="uid_placeholder" placeholder="Введите UID (например 10234)">
+                <button type="button" class="rq-btn primary has-ripple" onclick="ReqvfsApp.addUid()">
+                    <svg class="rq-btn-ico" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                    <span data-i18n="uid_add">Добавить</span>
+                </button>
+            </div>
+            <div id="rq-uid-list" class="rq-chip-list"></div>
+        </div>
+    </div>
+
+    <!-- VIEW 3: SETTINGS & THEME STUDIO (adapted from MasterBuilder #view-about) -->
+    <div id="view-about" class="view">
+        <div class="page-header">
+            <h1 class="page-title" data-i18n="nav_settings">Настройки</h1>
+        </div>
+
+        <!-- Theme Studio entry card (exact MasterBuilder QuintFluid Engine) -->
+        <div class="about-card rq-card" data-theme-el="theme-entry" data-theme-label="Студия тем">
+            <div class="rq-card-head">
+                <h3 class="rq-card-title" data-i18n="card_theme">Оформление WebUI</h3>
+                <span class="rq-badge">QuintFluid</span>
+            </div>
+            <button type="button" id="btn-open-themes" class="rq-btn primary has-ripple" style="width:100%;margin-bottom:12px;" onclick="if(window.AceThemeUI)AceThemeUI.openThemesScreen()">
+                <svg class="rq-btn-ico" viewBox="0 0 24 24"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
+                <span data-i18n="open_themes">Темы и редактор оформления</span>
+            </button>
+            <div class="rq-setting-row">
+                <div class="rq-setting-label">
+                    <span class="rq-setting-title" data-i18n="theme_lang">Язык</span>
+                </div>
+                <div class="rq-seg" id="theme-lang-seg">
+                    <button type="button" class="rq-seg-btn" data-lang="auto" data-i18n="lang_auto">Авто</button>
+                    <button type="button" class="rq-seg-btn" data-lang="ru">RU</button>
+                    <button type="button" class="rq-seg-btn" data-lang="en">EN</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- config.toml Settings -->
+        <div class="unified-info-card rq-card" data-theme-el="config-card" data-theme-label="Конфигурация">
+            <div class="rq-card-head">
+                <h3 class="rq-card-title" data-i18n="card_config">Конфигурация config.toml</h3>
+                <button type="button" class="rq-btn sm has-ripple" onclick="ReqvfsApp.openTomlEditor()">
+                    <svg class="rq-btn-ico" viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                    <span data-i18n="btn_edit_raw">Редактор TOML</span>
+                </button>
+            </div>
+
+            <div class="rq-setting-row rq-dd-row">
+                <span class="rq-setting-title" data-i18n="cfg_default_backend">Backend по умолчанию</span>
+                <input type="hidden" id="cfg-default_backend" value="auto">
+                <div class="glass-dropdown-container rq-dd" id="dd-default_backend">
+                    <div class="glass-dropdown-header rq-dd-header has-ripple" role="button" tabindex="0" onclick="ReqvfsApp.toggleCfgDropdown('default_backend')">
+                        <span class="lbl rq-dd-label" id="dd-lbl-default_backend">auto</span>
+                        <span class="dropdown-arrow" aria-hidden="true">▾</span>
+                    </div>
+                    <div class="glass-menu-list down rq-dd-menu" id="dd-menu-default_backend"></div>
+                </div>
+            </div>
+
+            <div class="rq-setting-row rq-dd-row">
+                <span class="rq-setting-title" data-i18n="cfg_overlay_storage">Хранилище OverlayFS</span>
+                <input type="hidden" id="cfg-overlay_storage" value="auto">
+                <div class="glass-dropdown-container rq-dd" id="dd-overlay_storage">
+                    <div class="glass-dropdown-header rq-dd-header has-ripple" role="button" tabindex="0" onclick="ReqvfsApp.toggleCfgDropdown('overlay_storage')">
+                        <span class="lbl rq-dd-label" id="dd-lbl-overlay_storage">auto</span>
+                        <span class="dropdown-arrow" aria-hidden="true">▾</span>
+                    </div>
+                    <div class="glass-menu-list down rq-dd-menu" id="dd-menu-overlay_storage"></div>
+                </div>
+            </div>
+
+            <div class="rq-setting-row">
+                <span class="rq-setting-title" data-i18n="cfg_prefer_tier0">Приоритет Tier 0</span>
+                <label class="rq-switch"><input type="checkbox" id="cfg-prefer_tier0"><span class="rq-switch-track"></span></label>
+            </div>
+            <div class="rq-setting-row">
+                <span class="rq-setting-title" data-i18n="cfg_allow_lkm">Разрешить Tier 0B (GKI LKM)</span>
+                <label class="rq-switch"><input type="checkbox" id="cfg-allow_tier0_lkm"><span class="rq-switch-track"></span></label>
+            </div>
+            <div class="rq-setting-row">
+                <span class="rq-setting-title" data-i18n="cfg_allow_nomount">Совместимость Tier 0C (NoMount)</span>
+                <label class="rq-switch"><input type="checkbox" id="cfg-allow_nomount_compat"><span class="rq-switch-track"></span></label>
+            </div>
+            <div class="rq-setting-row">
+                <span class="rq-setting-title" data-i18n="cfg_allow_tier2">Резерв Tier 2A (OverlayFS)</span>
+                <label class="rq-switch"><input type="checkbox" id="cfg-allow_tier2_fallback"><span class="rq-switch-track"></span></label>
+            </div>
+            <div class="rq-setting-row">
+                <span class="rq-setting-title" data-i18n="cfg_erofs_pack">Авто-упаковка EROFS</span>
+                <label class="rq-switch"><input type="checkbox" id="cfg-erofs_auto_pack"><span class="rq-switch-track"></span></label>
+            </div>
+            <div class="rq-setting-row">
+                <span class="rq-setting-title" data-i18n="cfg_sync_finasu">Синхр. UID с FinaSU/KSU</span>
+                <label class="rq-switch"><input type="checkbox" id="cfg-sync_finasu_umount_uids"><span class="rq-switch-track"></span></label>
+            </div>
+            <div class="rq-setting-row">
+                <span class="rq-setting-title" data-i18n="cfg_register_umount">Регистрация KSU umount</span>
+                <label class="rq-switch"><input type="checkbox" id="cfg-register_ksu_umount"><span class="rq-switch-track"></span></label>
+            </div>
+            <div class="rq-setting-row">
+                <span class="rq-setting-title" data-i18n="cfg_register_susfs">Регистрация SUSFS</span>
+                <label class="rq-switch"><input type="checkbox" id="cfg-register_susfs"><span class="rq-switch-track"></span></label>
+            </div>
+            <div class="rq-setting-row">
+                <span class="rq-setting-title" data-i18n="cfg_stock_times">Сохранять метки времени</span>
+                <label class="rq-switch"><input type="checkbox" id="cfg-stock_times"><span class="rq-switch-track"></span></label>
+            </div>
+            <div class="rq-setting-row">
+                <span class="rq-setting-title" data-i18n="cfg_protect_opaque">Защита критических opaque</span>
+                <label class="rq-switch"><input type="checkbox" id="cfg-protect_critical_opaque"><span class="rq-switch-track"></span></label>
+            </div>
+
+            <div style="margin-top: 14px;">
+                <button type="button" class="rq-btn primary has-ripple" style="width: 100%;" onclick="ReqvfsApp.saveConfigForm()">
+                    <svg class="rq-btn-ico" viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+                    <span data-i18n="btn_save">Сохранить</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- About Card -->
+        <div class="about-card rq-card">
+            <div class="rq-card-head">
+                <h3 class="rq-card-title" data-i18n="card_about">О проекте RequiemVFS</h3>
+                <span class="rq-badge" id="about-version">v1.0.0</span>
+            </div>
+            <p class="rq-card-sub" style="margin-top:0;" data-i18n="about_desc">Универсальный 3-уровневый VFS-first метамодуль для Android.</p>
+            <div class="info-row rq-info-row">
+                <span class="system-icon rq-info-icon icon-overlay" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg></span>
+                <span class="info-label" data-i18n="about_abi">Интерфейс ядра</span>
+                <span class="info-val">Multipage Keyring (add_key)</span>
+            </div>
+            <div class="info-divider"></div>
+            <p class="rq-dev-sub" data-i18n="about_header_sub">Команда разработчиков (нажмите на аватар)</p>
+            <div class="tree-container rq-dev-tree">
+                <div class="tree-branch-row">
+                    <button type="button" class="dev-avatar-btn rym has-ripple" onclick="openDevModal('rym')" title="RyM_REQUIEM" aria-label="RyM_REQUIEM">
+                        <span class="rq-dev-fallback" aria-hidden="true">RR</span>
+                        <img src="https://github.com/RYM-REQUIEM.png" class="dev-avatar-img" alt="RyM_REQUIEM" onload="this.parentElement.classList.add('has-img')" onerror="this.hidden=true;this.parentElement.classList.remove('has-img')">
+                    </button>
+                    <button type="button" class="dev-avatar-btn fork has-ripple" onclick="openDevModal('nicos')" title="NicosXRus" aria-label="NicosXRus">
+                        <span class="rq-dev-fallback" aria-hidden="true">NX</span>
+                        <img src="https://github.com/NicosXRus.png" class="dev-avatar-img" alt="NicosXRus" onload="this.parentElement.classList.add('has-img')" onerror="this.hidden=true;this.parentElement.classList.remove('has-img')">
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- THEME_START: Full MasterBuilder QuintFluid Theme Studio -->
+    <div id="view-themes" class="theme-screen" aria-hidden="true">
+        <header class="theme-topbar">
+            <button type="button" class="theme-icon-btn" onclick="AceThemeUI.closeThemesScreen()" aria-label="Назад">
+                <svg viewBox="0 0 24 24"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+            </button>
+            <h2 class="theme-topbar-title">Темы</h2>
+            <span class="theme-engine-badge">QuintFluid Engine</span>
+        </header>
+        <div class="theme-carousel-body">
+            <div id="theme-carousel-track" class="theme-carousel-track"></div>
+            <div class="theme-add-wrap">
+                <button type="button" class="theme-add-btn" onclick="AceThemeUI.openAddThemeDialog()" aria-label="Создать или импортировать тему">+</button>
+                <span class="theme-add-hint">Создать или импортировать (.qfluid)</span>
+            </div>
+        </div>
+        <input type="file" id="theme-import-input" accept=".qfluid,.ace5theme,.zip,application/zip,application/octet-stream" hidden>
+    </div>
+
+    <div id="theme-add-dialog" class="scrim" onclick="if(event.target===this)AceThemeUI.closeAddThemeDialog()">
+        <div class="glass-dialog">
+            <h3 class="dialog-title">Добавить тему</h3>
+            <p class="dialog-text">Создайте новую тему на основе текущей или импортируйте пакет QuintFluid Engine (.qfluid).</p>
+            <div class="dialog-actions" style="flex-direction:column;gap:10px;">
+                <button type="button" class="primary" style="width:100%;" onclick="AceThemeUI.handleCreateNewTheme()">Создать новую тему</button>
+                <button type="button" style="width:100%;" onclick="AceThemeUI.triggerImportThemeZip()">Импорт темы (.qfluid)</button>
+                <button type="button" style="width:100%;color:var(--md-sys-color-on-background);" onclick="AceThemeUI.closeAddThemeDialog()">Отмена</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="view-theme-editor" class="theme-screen" aria-hidden="true">
+        <header class="theme-topbar">
+            <button type="button" class="theme-icon-btn" onclick="AceThemeUI.closeThemeEditor(false)" aria-label="Отмена">
+                <svg viewBox="0 0 24 24"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+            </button>
+            <input type="text" id="te-theme-name" class="theme-name-input" maxlength="48" placeholder="Название темы">
+            <button type="button" class="theme-topbar-btn" onclick="AceThemeUI.closeThemeEditor(true)">Сохранить</button>
+        </header>
+
+        <div id="te-tabs" class="te-tabs">
+            <button type="button" class="te-tab active" data-tab="mount" onclick="AceThemeUI.setEditorTab('mount')">Главная</button>
+            <button type="button" class="te-tab" data-tab="updater" onclick="AceThemeUI.setEditorTab('updater')">Модули</button>
+            <button type="button" class="te-tab" data-tab="about" onclick="AceThemeUI.setEditorTab('about')">Настройки</button>
+            <button type="button" class="te-tab" data-tab="wallpapers" onclick="AceThemeUI.setEditorTab('wallpapers')">Обои</button>
+            <button type="button" class="te-tab" data-tab="easter" onclick="AceThemeUI.setEditorTab('easter')">Пасхалка</button>
+        </div>
+
+        <div class="te-main">
+            <div id="te-preview-pane" class="te-preview-pane">
+                <div id="te-phone-frame" class="te-phone-frame">
+                    <div id="te-preview-bg" class="te-preview-bg"></div>
+                    <div id="te-preview-scroll" class="te-preview-scroll">
+                        <div id="te-preview-scale" class="te-preview-scale"></div>
+                    </div>
+                </div>
+                <button type="button" class="te-edit-page-btn" onclick="AceThemeUI.enterLiveEditMode()">
+                    <svg viewBox="0 0 24 24"><path d="M12 20h9"></path><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"></path></svg>
+                    <span>Редактировать интерфейс на странице</span>
+                </button>
+            </div>
+
+            <div id="te-controls-bar" class="te-controls-bar">
+                <div class="te-chip-row">
+                    <span class="te-chip-label">Monet:</span>
+                    <button type="button" class="te-chip" data-te-monet="off" onclick="AceThemeUI.setMonetMode('off')">Выкл</button>
+                    <button type="button" class="te-chip" data-te-monet="webui" onclick="AceThemeUI.setMonetMode('webui')">Обои WebUI</button>
+                    <button type="button" class="te-chip" data-te-monet="device" onclick="AceThemeUI.setMonetMode('device')">Устройство</button>
+                    <button type="button" class="te-chip" data-te-monet="custom" onclick="AceThemeUI.setMonetMode('custom')">Свой цвет</button>
+                    <input type="color" id="te-color-picker" class="te-color-input" value="#1A8CFF" oninput="AceThemeUI.setCustomColor(this.value)">
+                </div>
+                <div class="te-chip-row">
+                    <span class="te-chip-label">Стиль UI:</span>
+                    <button type="button" class="te-chip" data-te-uistyle="coui" onclick="AceThemeUI.setUiStyle('coui')">COUI</button>
+                    <button type="button" class="te-chip" data-te-uistyle="m3e" onclick="AceThemeUI.setUiStyle('m3e')">MD3 Expressive</button>
+                    <button type="button" id="te-light-toggle" title="Светлая тема" aria-label="Светлая тема" aria-pressed="false" class="te-chip" onclick="AceThemeUI.toggleLightTheme()">Светлая</button>
+                </div>
+            </div>
+
+            <div id="te-wallpapers-pane" class="te-wallpapers-pane">
+                <div class="glass-control-panel">
+                    <h2 class="media-settings-title" style="margin-bottom:8px;">Обои и баннеры темы</h2>
+                    <div class="media-setting-row">
+                        <div class="media-setting-heading"><div><div class="glass-control-title">Фон WebUI</div><div class="media-setting-status" id="te-wp-appBg-status">Стандартные</div></div></div>
+                        <div class="media-setting-actions">
+                            <button type="button" class="glass-btn" onclick="AceThemeUI.pickThemeWallpaper('appBg')">Выбрать</button>
+                            <button type="button" id="te-wp-appBg-reset" class="glass-btn media-icon-btn" style="display:none" onclick="AceThemeUI.resetThemeWallpaper('appBg')">✕</button>
+                        </div>
+                    </div>
+                    <div class="media-setting-row">
+                        <div class="media-setting-heading"><div><div class="glass-control-title">Главный баннер</div><div class="media-setting-status" id="te-wp-cardHero-status">Стандартные</div></div></div>
+                        <div class="media-setting-actions">
+                            <button type="button" class="glass-btn" onclick="AceThemeUI.pickThemeWallpaper('cardHero')">Выбрать</button>
+                            <button type="button" id="te-wp-cardHero-reset" class="glass-btn media-icon-btn" style="display:none" onclick="AceThemeUI.resetThemeWallpaper('cardHero')">✕</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="te-easter-pane" class="te-wallpapers-pane te-easter-pane">
+                <div id="te-easter-preview" class="te-easter-preview" role="button" tabindex="0" onclick="if(window.ReqvfsApp)ReqvfsApp.previewEasterEgg()">
+                    <div class="rq-te-easter-brand">
+                        <div class="rq-hero-app-title" data-i18n="app_name">RequiemVFS</div>
+                        <div class="rq-compact-os">Tier 0A • Built-in</div>
+                    </div>
+                </div>
+                <div class="unified-info-card rq-card te-easter-card" data-theme-el="easter-card" data-theme-label="Пасхалка">
+                    <div class="rq-card-head">
+                        <h3 class="rq-card-title" data-i18n="card_easter">Пасхалка главной карточки</h3>
+                        <button type="button" class="rq-btn primary sm has-ripple" onclick="if(window.ReqvfsApp)ReqvfsApp.previewEasterEgg()">
+                            <svg class="rq-btn-ico" viewBox="0 0 24 24"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+                            <span data-i18n="easter_preview">Запустить</span>
+                        </button>
+                    </div>
+                    <p class="rq-card-sub" data-i18n="easter_desc">Удерживайте главную карточку на экране «Главная», чтобы запустить эффект.</p>
+
+                    <div class="rq-setting-row">
+                        <span class="rq-setting-title" data-i18n="easter_mode">Эффект</span>
+                        <div class="rq-seg" id="easter-mode-seg">
+                            <button type="button" class="rq-seg-btn" data-emode="fireworks" onclick="if(window.ReqvfsEaster)ReqvfsEaster.setMode('fireworks')" data-i18n="easter_mode_fireworks">Фейерверк</button>
+                            <button type="button" class="rq-seg-btn" data-emode="cascade" onclick="if(window.ReqvfsEaster)ReqvfsEaster.setMode('cascade')" data-i18n="easter_mode_cascade">Каскад</button>
+                            <button type="button" class="rq-seg-btn" data-emode="custom" onclick="if(window.ReqvfsEaster)ReqvfsEaster.setMode('custom')" data-i18n="easter_mode_custom">Своё медиа</button>
+                        </div>
+                    </div>
+
+                    <div class="rq-setting-row" style="flex-direction:column;align-items:stretch;gap:8px;">
+                        <span class="rq-setting-title" data-i18n="easter_palette">Палитра</span>
+                        <div class="rq-seg" id="easter-palette-seg">
+                            <button type="button" class="rq-seg-btn" data-epal="auto" onclick="if(window.ReqvfsEaster)ReqvfsEaster.setPalette('auto')" data-i18n="easter_pal_auto">Авто</button>
+                            <button type="button" class="rq-seg-btn" data-epal="neon" onclick="if(window.ReqvfsEaster)ReqvfsEaster.setPalette('neon')" data-i18n="easter_pal_neon">Неон</button>
+                            <button type="button" class="rq-seg-btn" data-epal="gold" onclick="if(window.ReqvfsEaster)ReqvfsEaster.setPalette('gold')" data-i18n="easter_pal_gold">Золото</button>
+                            <button type="button" class="rq-seg-btn" data-epal="emerald" onclick="if(window.ReqvfsEaster)ReqvfsEaster.setPalette('emerald')" data-i18n="easter_pal_emerald">Изумруд</button>
+                        </div>
+                    </div>
+
+                    <div class="rq-setting-row">
+                        <div class="rq-setting-label">
+                            <span class="rq-setting-title" data-i18n="easter_hide_title">Скрывать название модуля</span>
+                            <span class="rq-setting-sub" data-i18n="easter_hide_title_sub">Прячет RequiemVFS и tier во время анимации</span>
+                        </div>
+                        <label class="rq-switch">
+                            <input type="checkbox" id="easter-hide-title" onchange="if(window.ReqvfsEaster)ReqvfsEaster.setHideTitle(this.checked)">
+                            <span class="rq-switch-track"></span>
+                        </label>
+                    </div>
+
+                    <div class="rq-setting-row">
+                        <div class="rq-setting-label">
+                            <span class="rq-setting-title" data-i18n="easter_media">Своё изображение / GIF / видео</span>
+                            <span class="rq-setting-sub" id="easter-media-status" data-i18n="easter_media_default">Не выбрано</span>
+                        </div>
+                        <div style="display:flex;gap:6px;flex-shrink:0;">
+                            <button type="button" class="rq-btn sm has-ripple" onclick="if(window.ReqvfsEaster)ReqvfsEaster.pickMedia()">
+                                <span data-i18n="easter_media_pick">Выбрать</span>
+                            </button>
+                            <button type="button" id="easter-media-reset" class="rq-btn danger sm has-ripple" style="display:none;" onclick="if(window.ReqvfsEaster)ReqvfsEaster.resetMedia()">
+                                <span data-i18n="easter_media_reset">Сбросить</span>
+                            </button>
+                        </div>
+                        <input type="file" id="rq-easter-file" accept="image/*,video/*" hidden onchange="if(window.ReqvfsEaster)ReqvfsEaster.onFileSelected(event)">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="te-live-menu" class="te-live-menu">
+        <div id="te-live-hint" class="te-live-hint">Нажмите на любую карточку или кнопку на экране, чтобы изменить размер или стиль.</div>
+        <div id="te-inspector" class="te-inspector">
+            <div class="te-insp-head">
+                <span id="te-insp-title" class="te-insp-title">Элемент</span>
+                <button type="button" class="te-chip" onclick="AceThemeUI.resetSelectedElement()">Сбросить</button>
+            </div>
+            <div class="te-insp-grid">
+                <label class="te-insp-field">Ширина (px)
+                    <input type="range" id="te-inp-w" min="48" max="420" oninput="AceThemeUI.updateSelectedStyle({w:Number(this.value),wUnit:'px'})">
+                </label>
+                <label class="te-insp-field">Высота (px)
+                    <input type="range" id="te-inp-h" min="32" max="600" oninput="AceThemeUI.updateSelectedStyle({h:Number(this.value)})">
+                </label>
+                <label class="te-insp-field">Скругление (px)
+                    <input type="range" id="te-inp-radius" min="0" max="48" oninput="AceThemeUI.updateSelectedStyle({radius:Number(this.value)})">
+                </label>
+                <label class="te-insp-field">Прозрачность (%)
+                    <input type="range" id="te-inp-opacity" min="20" max="100" oninput="AceThemeUI.updateSelectedStyle({opacity:Number(this.value)/100})">
+                </label>
+                <label class="te-insp-field">Обводка (px)
+                    <input type="range" id="te-inp-border" min="0" max="6" oninput="AceThemeUI.updateSelectedStyle({borderWidth:Number(this.value)})">
+                </label>
+                <label class="te-insp-field">Фон объекта
+                    <div class="te-insp-row">
+                        <input type="color" id="te-inp-bg" class="te-color-input" value="#1E2420" oninput="AceThemeUI.updateSelectedStyle({bg:this.value})">
+                        <button type="button" class="te-chip" onclick="AceThemeUI.updateSelectedStyle({bg:null})">Авто</button>
+                    </div>
+                </label>
+            </div>
+        </div>
+        <div class="te-live-menu-actions">
+            <button type="button" class="te-live-menu-btn" onclick="AceThemeUI.selectElement('bottom-nav')">Выбрать нижнюю панель</button>
+            <button type="button" class="te-live-menu-btn primary" onclick="AceThemeUI.finishLiveEdit(true)">Сохранить тему</button>
+            <button type="button" class="te-live-menu-btn" onclick="AceThemeUI.finishLiveEdit(false)">Выйти из редактирования</button>
+        </div>
+    </div>
+    <!-- THEME_END -->
+
+    <!-- Bottom Navigation Bar (with labels under icons) -->
+    <nav class="bottom-nav with-labels" id="bottom-nav" data-theme-el="bottom-nav" data-theme-label="Нижняя панель">
+        <div class="nav-glow"></div>
+        <div id="nav-mount" class="nav-item has-ripple active" data-view="mount" title="Главная" data-i18n-title="nav_home">
+            <svg class="native-only coui-tab-icon" aria-hidden="true" viewBox="0 0 24 24">
+                <g class="grid-symbol"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></g>
+            </svg>
+            <svg class="nav-icon" style="pointer-events:none;" viewBox="0 0 24 24">
+                <path d="M3 10.5L12 3l9 7.5V20a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                <polyline points="9 22 9 12 15 12 15 22"></polyline>
+            </svg>
+            <span class="nav-label" data-i18n="nav_home">Главная</span>
+        </div>
+        <div id="nav-updater" class="nav-item has-ripple" data-view="updater" title="Модули" data-i18n-title="nav_modules">
+            <svg class="native-only coui-tab-icon" aria-hidden="true" viewBox="0 0 24 24">
+                <g class="coui-outline"><rect x="3.5" y="4" width="17" height="7" rx="2.2"/><rect x="3.5" y="13" width="17" height="7" rx="2.2"/></g>
+                <g class="coui-solid"><rect x="3" y="3.5" width="18" height="7.5" rx="2.5"/><rect x="3" y="13" width="18" height="7.5" rx="2.5"/></g>
+            </svg>
+            <svg class="nav-icon" style="pointer-events:none;" viewBox="0 0 24 24">
+                <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
+                <path d="M2 17l10 5 10-5"></path>
+                <path d="M2 12l10 5 10-5"></path>
+            </svg>
+            <span class="nav-label" data-i18n="nav_modules">Модули</span>
+        </div>
+        <div id="nav-about" class="nav-item has-ripple" data-view="about" title="Настройки" data-i18n-title="nav_settings">
+            <svg class="native-only coui-tab-icon" aria-hidden="true" viewBox="0 0 24 24">
+                <path class="gear-symbol" fill-rule="evenodd" d="M10.8 2h2.4q.8 0 1 .8l.45 1.6 2.6 1.5 1.75-.4q.72-.16 1.12.51l1.2 2.09q.4.7-.12 1.27L20 10.7v2.6l1.2 1.33q.52.57.12 1.27l-1.2 2.09q-.4.67-1.12.51l-1.75-.4-2.6 1.5-.45 1.6q-.2.8-1 .8h-2.4q-.8 0-1-.8l-.45-1.6-2.6-1.5-1.75.4q-.72.16-1.12-.51l-1.2-2.09q-.4-.7.12-1.27L4 13.3v-2.6L2.8 9.37q-.52-.57-.12-1.27l1.2-2.09Q4.28 5.34 5 5.5l1.75.4 2.6-1.5.45-1.6q.2-.8 1-.8ZM12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 1 0 0-7Z"/>
+            </svg>
+            <svg class="nav-icon" style="pointer-events:none;" viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="3"></circle>
+                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+            </svg>
+            <span class="nav-label" data-i18n="nav_settings">Настройки</span>
+        </div>
+    </nav>
+
+    <script defer src="modules/lang_engine.js"></script>
+    <script defer src="modules/splash.js"></script>
+    <!-- THEME_START -->
+    <script defer src="modules/theme/theme-monet.js"></script>
+    <script defer src="modules/theme/theme-engine.js"></script>
+    <script defer src="modules/theme/theme-zip.js"></script>
+    <script defer src="modules/theme/theme-editor.js"></script>
+    <!-- THEME_END -->
+    <script defer src="modules/reqvfs-easter-egg.js"></script>
+    <script defer src="modules/reqvfs-app.js"></script>
+    <!-- THEME_START -->
+    <script defer src="modules/theme/theme-m3e.js"></script>
+    <script defer src="modules/theme/theme-coui.js"></script>
+    <!-- THEME_END -->
+</body>
+</html>

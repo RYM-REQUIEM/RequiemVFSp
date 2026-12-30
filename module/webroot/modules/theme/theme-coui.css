@@ -1,0 +1,960 @@
+/* COUI 17 (ColorOS 17) Full UI Port from compose-coui-ui
+ * Activated via body.ui-coui-17 (tokens from theme-monet.js, physics from theme-coui.js).
+ */
+
+body.ui-coui-17 {
+    --coui-ease: cubic-bezier(0.33, 0, 0.67, 1);
+    --coui-in-ease: cubic-bezier(0, 0, 0.1, 1);
+    --coui-move-ease: cubic-bezier(0.3, 0, 0.1, 1);
+    --coui-out-ease: cubic-bezier(0.3, 0, 1, 1);
+    --coui-radius-card-list: 24px;
+    --coui-radius-card: 28px;
+    --coui-radius-hero: 34px;
+    --coui-radius-full: 999px;
+    --card-surface: var(--coui-card, rgba(255, 255, 255, 0.10));
+    --card-border: rgba(255, 255, 255, 0.08);
+    --card-shadow: none;
+    --btn-surface: var(--coui-secondary-button, #353535);
+    --btn-border: transparent;
+    --glass-blur: 24px;
+    --glass-saturate: 150%;
+    --glass-menu-bg: var(--coui-surface-top, #2C2C2E);
+    --glass-menu-border: rgba(255, 255, 255, 0.12);
+    --dialog-bg: var(--coui-surface-top, #2C2C2E);
+    --dialog-title: var(--coui-label-primary, rgba(255, 255, 255, 0.90));
+    --dialog-text: var(--coui-label-secondary, rgba(255, 255, 255, 0.54));
+    background-color: var(--coui-bg, #000000);
+    color: var(--coui-label-primary, rgba(255, 255, 255, 0.90));
+}
+
+/* Disable Liquid Acrylic aurora blobs & pointer glow masks */
+body.ui-coui-17 .la-aurora,
+body.ui-coui-17 .btn-glow,
+body.ui-coui-17 .nav-glow,
+body.ui-coui-17 .menu-glow {
+    display: none !important;
+}
+
+body.ui-coui-17.theme-light .app-custom-bg::before {
+    background: linear-gradient(180deg, rgba(240, 241, 242, 0.36) 0%, rgba(240, 241, 242, 0.66) 55%, rgba(240, 241, 242, 0.90) 100%);
+}
+
+/* ---- COUI 17 Typography ---- */
+body.ui-coui-17 .page-title,
+body.ui-coui-17 .about-header-title {
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    color: var(--coui-label-primary) !important;
+}
+
+body.ui-coui-17 .info-section-title {
+    font-size: 13.5px;
+    font-weight: 600;
+    letter-spacing: 0.015em;
+    color: var(--coui-label-secondary) !important;
+    margin: 12px 0 4px 14px;
+}
+
+/* ---- COUI 17 Cards & CardListGroups (Normal.XL = 24px, Large.XL = 28px) ---- */
+body.ui-coui-17:not(.glass-disabled) .unified-info-card,
+body.ui-coui-17:not(.glass-disabled) .about-card,
+body.ui-coui-17:not(.glass-disabled) .splash-card,
+body.ui-coui-17:not(.glass-disabled) .changelog-card,
+body.ui-coui-17 .unified-info-card,
+body.ui-coui-17 .about-card,
+body.ui-coui-17 .splash-card,
+body.ui-coui-17 .changelog-card {
+    background: var(--coui-card) !important;
+    border: 0 !important;
+    border-radius: var(--coui-radius-card);
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06) !important;
+    color: var(--coui-label-primary);
+    transition: background-color 0.22s var(--coui-in-ease);
+}
+
+body.ui-coui-17.theme-light:not(.glass-disabled) .unified-info-card,
+body.ui-coui-17.theme-light:not(.glass-disabled) .about-card,
+body.ui-coui-17.theme-light:not(.glass-disabled) .splash-card,
+body.ui-coui-17.theme-light:not(.glass-disabled) .changelog-card,
+body.ui-coui-17.theme-light .unified-info-card,
+body.ui-coui-17.theme-light .about-card,
+body.ui-coui-17.theme-light .splash-card,
+body.ui-coui-17.theme-light .changelog-card {
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.045), inset 0 1px 0 rgba(255, 255, 255, 0.90) !important;
+}
+
+/* Nested Preference / Control Cards (Normal.XL = 24px) */
+body.ui-coui-17 .glass-control-panel,
+body.ui-coui-17 .expandable-mount-box,
+body.ui-coui-17 .media-adjust-panel,
+body.ui-coui-17 .media-editor-controls,
+body.ui-coui-17 .orig-author-panel {
+    background: var(--coui-card) !important;
+    border: 0 !important;
+    border-radius: var(--coui-radius-card-list) !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05) !important;
+}
+
+body.ui-coui-17.theme-light .glass-control-panel,
+body.ui-coui-17.theme-light .expandable-mount-box,
+body.ui-coui-17.theme-light .media-adjust-panel,
+body.ui-coui-17.theme-light .media-editor-controls,
+body.ui-coui-17.theme-light .orig-author-panel {
+    background: #F6F7F8 !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8) !important;
+}
+
+body.ui-coui-17 .unified-info-card .info-row {
+    min-height: 36px;
+    padding: 3px 2px;
+}
+
+body.ui-coui-17 .expandable-mount-box {
+    transform: translate3d(var(--coui-pull-x, 0px), var(--coui-pull-y, 0px), 0) scale(var(--coui-deform-x, 1), var(--coui-deform-y, 1));
+    transition: background-color 0.2s var(--coui-in-ease);
+}
+
+body.ui-coui-17 .expandable-mount-box.coui-pressed {
+    background: var(--coui-card-pressed) !important;
+}
+
+/* CardListGroup inset hairline dividers + press fade */
+body.ui-coui-17 .info-divider {
+    background: var(--coui-divider) !important;
+    opacity: 0.65;
+    margin: 2px 10px;
+    transition: opacity 0.16s var(--coui-ease);
+}
+
+body.ui-coui-17 .info-divider.coui-divider-faded {
+    opacity: 0 !important;
+}
+
+body.ui-coui-17 .media-setting-row + .media-setting-row {
+    border-top: 1px solid var(--coui-divider) !important;
+}
+
+body.ui-coui-17 .info-label,
+body.ui-coui-17 .media-setting-status,
+body.ui-coui-17 .glass-control-desc,
+body.ui-coui-17 .about-header-sub,
+body.ui-coui-17 .mount-count-pill {
+    color: var(--coui-label-secondary) !important;
+    opacity: 1 !important;
+}
+
+body.ui-coui-17 .info-val,
+body.ui-coui-17 .glass-control-title,
+body.ui-coui-17 .media-settings-title,
+body.ui-coui-17 .about-dev-title,
+body.ui-coui-17 .mount-path-tag,
+body.ui-coui-17 .splash-text {
+    color: var(--coui-label-primary) !important;
+}
+
+body.ui-coui-17 .mount-root-badge,
+body.ui-coui-17 .media-target-icon {
+    background: var(--coui-secondary) !important;
+    color: var(--coui-primary-text) !important;
+    border: 0 !important;
+    border-radius: 12px !important;
+}
+
+/* COUI 17 CardListGroup Mount Paths List */
+body.ui-coui-17 #mount-paths-box.open .expandable-mount-body {
+    max-height: 360px !important;
+    overflow-y: auto !important;
+    border-top-color: var(--coui-divider) !important;
+    gap: 0 !important;
+}
+
+body.ui-coui-17 #mount-subpaths-container .mount-path-tag {
+    padding: 11px 4px !important;
+    min-height: 44px;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--coui-divider) !important;
+    font-size: 13.5px !important;
+    font-weight: 500 !important;
+}
+
+body.ui-coui-17 #mount-subpaths-container .mount-path-tag:last-child {
+    border-bottom: 0 !important;
+}
+
+body.ui-coui-17 #mount-subpaths-container .mount-path-tag::before {
+    display: none !important;
+    content: none !important;
+}
+
+body.ui-coui-17 #mount-subpaths-container .mount-mechanism-badges {
+    display: inline-flex !important;
+    flex-wrap: wrap !important;
+    justify-content: flex-end !important;
+    gap: 4px !important;
+    flex-shrink: 0 !important;
+}
+
+body.ui-coui-17 #mount-subpaths-container .mount-mechanism-badge {
+    border-radius: 8px !important;
+    padding: 3px 8px !important;
+    font-size: 11px !important;
+    font-weight: 600 !important;
+    border: 0 !important;
+    background: var(--coui-secondary-button) !important;
+    color: var(--coui-label-primary) !important;
+}
+
+body.ui-coui-17 #mount-subpaths-container .mount-mechanism-badge.meta,
+body.ui-coui-17 #mount-subpaths-container .mount-mechanism-badge.overlay_xattr {
+    background: var(--coui-secondary) !important;
+    color: var(--coui-primary-text) !important;
+}
+
+/* ---- Hero Card (Large.XXL = 34px) ---- */
+body.ui-coui-17 .split-card,
+body.ui-coui-17 .split-card-top {
+    border-radius: var(--coui-radius-hero);
+}
+
+body.ui-coui-17 .version-badge,
+body.ui-coui-17 .card-beta-badge {
+    background: var(--coui-bar) !important;
+    color: var(--coui-label-primary) !important;
+    border: 1px solid rgba(255, 255, 255, 0.14) !important;
+    backdrop-filter: blur(20px) saturate(145%) !important;
+    -webkit-backdrop-filter: blur(20px) saturate(145%) !important;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.16) !important;
+}
+
+body.ui-coui-17.theme-light .version-badge,
+body.ui-coui-17.theme-light .card-beta-badge {
+    border-color: rgba(0, 0, 0, 0.08) !important;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.9) !important;
+}
+
+body.ui-coui-17 .version-badge span {
+    color: var(--coui-label-primary) !important;
+}
+
+body.ui-coui-17 .glass-dropdown-header {
+    position: relative;
+    overflow: hidden;
+    background: var(--coui-bar) !important;
+    color: var(--coui-label-primary) !important;
+    border: 1px solid rgba(255, 255, 255, 0.16) !important;
+    border-radius: var(--coui-radius-full) !important;
+    backdrop-filter: blur(22px) saturate(150%) !important;
+    -webkit-backdrop-filter: blur(22px) saturate(150%) !important;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.18) !important;
+    transform: translate3d(var(--coui-pull-x, 0px), var(--coui-pull-y, 0px), 0) scale(calc(var(--coui-press-scale, 1) * var(--coui-deform-x, 1)), calc(var(--coui-press-scale, 1) * var(--coui-deform-y, 1))) !important;
+    transition: background-color 0.2s var(--coui-in-ease) !important;
+}
+
+/* ---- COUI 17 Buttons, COUITouchMotion & SpotLightShader ---- */
+body.ui-coui-17 .glass-btn,
+body.ui-coui-17 .dialog-actions button,
+body.ui-coui-17 .operation-dialog-actions button,
+body.ui-coui-17 .cos-btn-primary,
+body.ui-coui-17 .cos-btn-secondary,
+body.ui-coui-17 .media-icon-btn,
+body.ui-coui-17 .kebab-btn,
+body.ui-coui-17 .card-hide-ui-btn,
+body.ui-coui-17 .cos-header-btn,
+body.ui-coui-17 button.danger {
+    position: relative;
+    overflow: hidden;
+    transform: translate3d(var(--coui-pull-x, 0px), var(--coui-pull-y, 0px), 0) scale(calc(var(--coui-press-scale, 1) * var(--coui-deform-x, 1)), calc(var(--coui-press-scale, 1) * var(--coui-deform-y, 1))) !important;
+    transition: background-color 0.2s var(--coui-in-ease), opacity 0.2s var(--coui-in-ease) !important;
+}
+
+body.ui-coui-17 .glass-btn::after,
+body.ui-coui-17 .cos-btn-primary::after,
+body.ui-coui-17 .cos-btn-secondary::after,
+body.ui-coui-17 .glass-dropdown-header::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    z-index: 1;
+    background: radial-gradient(circle 88px at var(--coui-spot-x, 50%) var(--coui-spot-y, 50%), rgba(255, 255, 255, 0.28), transparent 72%);
+    opacity: var(--coui-spot-alpha, 0);
+}
+
+body.ui-coui-17 .glass-btn,
+body.ui-coui-17 .dialog-actions button,
+body.ui-coui-17 .operation-dialog-actions button,
+body.ui-coui-17 .cos-btn-primary,
+body.ui-coui-17 .cos-btn-secondary {
+    border-radius: var(--coui-radius-full) !important;
+    border: 0 !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
+    font-weight: 600 !important;
+}
+
+/* Secondary buttons (couiColorContainer8 / #353535 dark, #EBEBEB light) */
+body.ui-coui-17 .glass-btn,
+body.ui-coui-17 .cos-btn-secondary {
+    background: var(--coui-secondary-button) !important;
+    color: var(--coui-label-primary) !important;
+}
+
+body.ui-coui-17 .dialog-actions button {
+    background: var(--coui-dialog-button) !important;
+    color: var(--coui-label-primary) !important;
+}
+
+/* Primary filled COUI 17 buttons */
+body.ui-coui-17 :is(#btn-nomount-hot,#btn-telegram,#btn-donate),
+body.ui-coui-17 .theme-entry-btn,
+body.ui-coui-17 .cos-btn-primary,
+body.ui-coui-17 .dialog-actions button.primary,
+body.ui-coui-17 .operation-dialog-actions .primary,
+body.ui-coui-17 #btn-reboot-now.primary,
+body.ui-coui-17 .media-editor-text-action.primary {
+    background: var(--coui-primary) !important;
+    color: var(--coui-on-primary) !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24) !important;
+}
+
+body.ui-coui-17 .theme-entry-icon {
+    background: rgba(255, 255, 255, 0.22) !important;
+    color: #FFFFFF !important;
+    border-radius: 12px;
+}
+
+body.ui-coui-17 .theme-entry-sub,
+body.ui-coui-17 .theme-entry-chev {
+    color: #FFFFFF !important;
+    opacity: 0.88;
+}
+
+/* Circular / Translucent Icon Buttons */
+body.ui-coui-17 .media-icon-btn,
+body.ui-coui-17 .kebab-btn,
+body.ui-coui-17 .card-hide-ui-btn,
+body.ui-coui-17 .cos-about-chev,
+body.ui-coui-17 .cos-about-term-btn,
+body.ui-coui-17 .dropdown-close-btn,
+body.ui-coui-17 .cos-dialog-close-btn,
+body.ui-coui-17 .changelog-toggle-btn {
+    background: var(--coui-secondary-button) !important;
+    color: var(--coui-label-primary) !important;
+    border: 0 !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    box-shadow: none !important;
+}
+
+body.ui-coui-17 .cos-header-btn {
+    background: var(--coui-transparent-button) !important;
+    color: var(--coui-on-transparent-button) !important;
+    border: 0 !important;
+    backdrop-filter: blur(20px) saturate(140%) !important;
+    -webkit-backdrop-filter: blur(20px) saturate(140%) !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18) !important;
+}
+
+body.ui-coui-17 .media-icon-btn.danger-icon {
+    background: var(--coui-error-container) !important;
+    color: var(--coui-error) !important;
+}
+
+/* ---- Danger Zone ---- */
+body.ui-coui-17 .danger-zone {
+    background: var(--coui-error-container) !important;
+    border: 1px solid rgba(255, 108, 97, 0.28) !important;
+    border-radius: var(--coui-radius-card);
+    box-shadow: none !important;
+}
+
+body.ui-coui-17 .danger-zone h3 {
+    color: var(--coui-on-error-container) !important;
+}
+
+body.ui-coui-17 button.danger {
+    background: rgba(0, 0, 0, 0.18) !important;
+    color: var(--coui-on-error-container) !important;
+    border-radius: var(--coui-radius-full) !important;
+}
+
+body.ui-coui-17.theme-light button.danger {
+    background: rgba(255, 255, 255, 0.65) !important;
+}
+
+/* ---- COUI 17 Floating Navigation Bar (56dp capsule, 25px blur, caustic shadow, spotlight) ---- */
+body.ui-coui-17:not(.glass-disabled) .bottom-nav,
+body.ui-coui-17 .bottom-nav,
+body.ui-coui-17 #bottom-nav {
+    min-height: 56px;
+    background: rgba(38, 38, 38, 0.78) !important;
+    border: 1px solid rgba(255, 255, 255, 0.14) !important;
+    border-radius: var(--coui-radius-full) !important;
+    backdrop-filter: blur(25px) saturate(150%) !important;
+    -webkit-backdrop-filter: blur(25px) saturate(150%) !important;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.22), inset 0 -1px 0 rgba(255, 255, 255, 0.06) !important;
+    padding: 4px 12px calc(4px + env(safe-area-inset-bottom)) !important;
+    gap: 8px !important;
+}
+
+body.ui-coui-17.theme-light:not(.glass-disabled) .bottom-nav,
+body.ui-coui-17.theme-light .bottom-nav,
+body.ui-coui-17.theme-light #bottom-nav {
+    background: rgba(245, 245, 245, 0.84) !important;
+    border-color: rgba(0, 0, 0, 0.08) !important;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.88), inset 0 -1px 0 rgba(0, 0, 0, 0.04) !important;
+}
+
+body.ui-coui-17 #bottom-nav::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    z-index: 1;
+    background: radial-gradient(circle 96px at var(--coui-spot-x, 50%) var(--coui-spot-y, 50%), rgba(255, 255, 255, 0.24), transparent 72%);
+    opacity: var(--coui-spot-alpha, 0);
+}
+
+body.ui-coui-17.theme-light #bottom-nav::before {
+    background: radial-gradient(circle 96px at var(--coui-spot-x, 50%) var(--coui-spot-y, 50%), rgba(255, 255, 255, 0.65), transparent 72%);
+}
+
+body.ui-coui-17 #bottom-nav .nav-item {
+    width: 64px !important;
+    height: 48px !important;
+    border-radius: var(--coui-radius-full) !important;
+    color: rgba(255, 255, 255, 0.68) !important;
+    transform: none !important;
+    transition: background-color 0.22s var(--coui-in-ease), color 0.16s var(--coui-ease) !important;
+}
+
+body.ui-coui-17.theme-light #bottom-nav .nav-item {
+    color: rgba(0, 0, 0, 0.68) !important;
+}
+
+body.ui-coui-17 #bottom-nav .nav-item.active {
+    background: rgba(255, 255, 255, 0.11) !important;
+    color: var(--coui-label-primary) !important;
+}
+
+body.ui-coui-17.theme-light #bottom-nav .nav-item.active {
+    background: rgba(0, 0, 0, 0.06) !important;
+    color: var(--coui-label-primary) !important;
+}
+
+body.ui-coui-17 #bottom-nav.ace5-nav-pressed .nav-item.ace5-nav-preview {
+    background: var(--coui-secondary) !important;
+    color: var(--coui-primary-text) !important;
+}
+
+body.ui-coui-17 #bottom-nav.ace5-nav-pressed .nav-item:not(.ace5-nav-preview) {
+    background: transparent !important;
+    color: rgba(255, 255, 255, 0.68) !important;
+}
+
+body.ui-coui-17.theme-light #bottom-nav.ace5-nav-pressed .nav-item:not(.ace5-nav-preview) {
+    color: rgba(0, 0, 0, 0.68) !important;
+}
+
+body.ui-coui-17 #bottom-nav .nav-item .nav-icon,
+body.ui-coui-17 #bottom-nav .nav-item.active .nav-icon,
+body.ui-coui-17 #bottom-nav.ace5-nav-pressed .nav-item.ace5-nav-preview .nav-icon {
+    filter: none !important;
+    transform: none !important;
+    width: 24px;
+    height: 24px;
+}
+
+body.ui-coui-17 #bottom-nav.with-labels .nav-item {
+    min-width: 70px !important;
+    width: auto !important;
+    height: 48px !important;
+    padding: 4px 12px !important;
+    gap: 2px !important;
+}
+
+body.ui-coui-17 #bottom-nav.with-labels .nav-icon {
+    width: 22px !important;
+    height: 22px !important;
+}
+
+body.ui-coui-17 #bottom-nav.with-labels .nav-label {
+    font-size: 10px !important;
+    font-weight: 600 !important;
+    color: inherit !important;
+    opacity: 1 !important;
+}
+
+/* ---- COUI 17 Switch (COUISwitch: 44dp x 24dp, 18dp clean white thumb) ---- */
+body.ui-coui-17 .easter-switch {
+    width: 44px;
+    height: 24px;
+    flex: 0 0 44px;
+}
+
+body.ui-coui-17 .easter-switch-track {
+    width: 44px;
+    height: 24px;
+    border-radius: 999px;
+    background: var(--coui-controls) !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    transition: background-color 0.22s var(--coui-in-ease);
+}
+
+body.ui-coui-17 .easter-switch-track::after {
+    width: 18px;
+    height: 18px;
+    left: 3px;
+    top: 3px;
+    border-radius: 50%;
+    background: #FFFFFF !important;
+    content: "" !important;
+    box-shadow: 0 1.2px 2.8px rgba(0, 0, 0, 0.22);
+    transition: transform 0.26s cubic-bezier(0.2, 0.9, 0.3, 1.2), width 0.18s var(--coui-ease);
+}
+
+body.ui-coui-17 .easter-switch input:checked + .easter-switch-track {
+    background: var(--coui-primary) !important;
+}
+
+body.ui-coui-17 .easter-switch input:checked + .easter-switch-track::after {
+    transform: translateX(20px);
+    background: #FFFFFF !important;
+    content: "" !important;
+}
+
+body.ui-coui-17 .easter-switch:active .easter-switch-track::after {
+    width: 21px;
+}
+
+body.ui-coui-17 .easter-switch:active input:checked + .easter-switch-track::after {
+    transform: translateX(17px);
+}
+
+/* ---- COUI 17 Thick Capsule Slider (SliderDefaults.MinHeight = 20dp, inner glass thumb) ---- */
+body.ui-coui-17 input[type=range],
+body.ui-coui-17 .glass-slider,
+body.ui-coui-17 .media-range {
+    height: 20px !important;
+    border-radius: 999px !important;
+    background: linear-gradient(90deg, var(--coui-primary) var(--coui-range-pct, 50%), var(--coui-slider-bg) var(--coui-range-pct, 50%)) !important;
+    border: 0 !important;
+    box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.12) !important;
+    padding: 0 3px;
+    transition: height 0.22s var(--coui-in-ease);
+}
+
+body.ui-coui-17 input[type=range]:active,
+body.ui-coui-17 .glass-slider:active,
+body.ui-coui-17 .media-range:active {
+    height: 24px !important;
+}
+
+body.ui-coui-17 input[type=range]::-webkit-slider-thumb,
+body.ui-coui-17 .glass-slider::-webkit-slider-thumb,
+body.ui-coui-17 .media-range::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 14px !important;
+    height: 14px !important;
+    border-radius: 50% !important;
+    background: #FFFFFF !important;
+    border: 0 !important;
+    box-shadow: 0 1.5px 5px rgba(0, 0, 0, 0.28) !important;
+    transition: transform 0.2s var(--coui-in-ease);
+}
+
+body.ui-coui-17 input[type=range]:active::-webkit-slider-thumb,
+body.ui-coui-17 .glass-slider:active::-webkit-slider-thumb,
+body.ui-coui-17 .media-range:active::-webkit-slider-thumb {
+    transform: scale(1.28);
+}
+
+/* ---- COUI 17 Progress Bar ---- */
+body.ui-coui-17 .reboot-progress-track {
+    height: 6px;
+    background: var(--coui-slider-bg) !important;
+    box-shadow: none !important;
+}
+
+body.ui-coui-17 .reboot-progress-fill {
+    background: var(--coui-primary) !important;
+    box-shadow: none !important;
+}
+
+/* ---- COUI 17 Dialogs (OverlayDialog & DialogButtonBar) ---- */
+body.ui-coui-17 .scrim {
+    background-color: rgba(0, 0, 0, 0.60);
+}
+
+body.ui-coui-17.theme-light .scrim {
+    background-color: rgba(0, 0, 0, 0.22);
+}
+
+body.ui-coui-17:not(.glass-disabled) .glass-dialog,
+body.ui-coui-17 .glass-dialog,
+body.ui-coui-17 .cos-changelog-dialog {
+    background: var(--coui-surface-top) !important;
+    border: 1px solid rgba(255, 255, 255, 0.12) !important;
+    border-radius: var(--coui-radius-hero) !important;
+    backdrop-filter: blur(28px) saturate(150%) !important;
+    -webkit-backdrop-filter: blur(28px) saturate(150%) !important;
+    box-shadow: 0 20px 52px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.14) !important;
+    color: var(--coui-label-primary) !important;
+    padding: 22px 20px 18px !important;
+}
+
+@media (max-width: 600px) {
+    body.ui-coui-17 .scrim:not(.game-fullpage) .glass-dialog:not(.ee-dialog):not(.media-editor-dialog):not(.cos-changelog-dialog) {
+        align-self: flex-end;
+        margin-bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+        width: calc(100% - 24px);
+        max-width: 440px;
+    }
+}
+
+body.ui-coui-17.theme-light:not(.glass-disabled) .glass-dialog,
+body.ui-coui-17.theme-light .glass-dialog,
+body.ui-coui-17.theme-light .cos-changelog-dialog {
+    border-color: rgba(0, 0, 0, 0.06) !important;
+    box-shadow: 0 18px 44px rgba(0, 0, 0, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.90) !important;
+}
+
+body.ui-coui-17 .dialog-title,
+body.ui-coui-17 .cos-dialog-header .dialog-title {
+    color: var(--coui-label-primary) !important;
+    font-weight: 700;
+    font-size: 20px;
+}
+
+body.ui-coui-17 .dialog-text,
+body.ui-coui-17 .cos-dialog-body,
+body.ui-coui-17 #dev-pop-desc {
+    color: var(--coui-label-secondary) !important;
+}
+
+body.ui-coui-17 .dialog-actions {
+    gap: 8px;
+}
+
+body.ui-coui-17 .dialog-actions button {
+    flex: 1 1 0;
+    min-height: 46px;
+}
+
+/* ---- COUI 17 ListPopup / Context Menu (28dp, PopupMaterialBlur, PopupTouchMotion, PopupListMask) ---- */
+body.ui-coui-17:not(.glass-disabled) .glass-menu-list,
+body.ui-coui-17 #dropdown-list,
+body.ui-coui-17 .glass-menu-list,
+body.ui-coui-17 .cos-menu-dropdown {
+    background: rgba(38, 38, 38, 0.80) !important;
+    border: 1px solid rgba(255, 255, 255, 0.14) !important;
+    border-radius: var(--coui-radius-card) !important;
+    backdrop-filter: blur(40px) saturate(160%) !important;
+    -webkit-backdrop-filter: blur(40px) saturate(160%) !important;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.36), 0 22px 54px rgba(0, 0, 0, 0.52), inset 0 1px 0 rgba(255, 255, 255, 0.22) !important;
+    padding: 8px !important;
+    transform: translate3d(calc(var(--menu-pull-x, 0px) + var(--coui-pull-x, 0px)), calc(var(--menu-enter-y, 0px) + var(--menu-pull-y, 0px) + var(--coui-pull-y, 0px)), 0) scale(calc(var(--menu-stretch-x, 1) * var(--coui-deform-x, 1)), calc(var(--menu-stretch-y, 1) * var(--coui-deform-y, 1))) !important;
+}
+
+body.ui-coui-17.theme-light:not(.glass-disabled) .glass-menu-list,
+body.ui-coui-17.theme-light #dropdown-list,
+body.ui-coui-17.theme-light .glass-menu-list,
+body.ui-coui-17.theme-light .cos-menu-dropdown {
+    background: rgba(238, 238, 238, 0.84) !important;
+    border-color: rgba(0, 0, 0, 0.06) !important;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06), 0 16px 42px rgba(0, 0, 0, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.88) !important;
+}
+
+body.ui-coui-17 .glass-menu-list::after,
+body.ui-coui-17 .cos-menu-dropdown::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    z-index: 0;
+    background: radial-gradient(circle 120px at var(--coui-spot-x, 50%) var(--coui-spot-y, 50%), rgba(255, 255, 255, 0.18), transparent 72%);
+    opacity: var(--coui-spot-alpha, 0);
+}
+
+/* Shared Traveling Highlight Pill inside COUI 17 Popup Menus */
+body.ui-coui-17 .coui-popup-travel-mask {
+    position: absolute;
+    left: 0;
+    top: 0;
+    border-radius: 14px;
+    background: var(--coui-press);
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0;
+    transition: transform 0.24s cubic-bezier(0.2, 0.9, 0.28, 1.05), width 0.20s var(--coui-in-ease), height 0.20s var(--coui-in-ease), opacity 0.16s var(--coui-ease);
+}
+
+body.ui-coui-17 .coui-popup-travel-mask.visible {
+    opacity: 1;
+}
+
+body.ui-coui-17 .glass-dropdown-container.open .glass-menu-list,
+body.ui-coui-17 .context-wrapper.open .glass-menu-list {
+    transition: opacity 0.27s var(--coui-in-ease), visibility 0s, transform 0.40s cubic-bezier(0.2, 0.9, 0.28, 1.08), box-shadow 0.26s ease !important;
+}
+
+body.ui-coui-17 .glass-menu-option {
+    position: relative;
+    z-index: 1;
+    border-radius: 14px !important;
+    color: var(--coui-label-primary) !important;
+    min-height: 46px;
+}
+
+body.ui-coui-17 .glass-menu-option.selected {
+    background: var(--coui-secondary) !important;
+    color: var(--coui-primary-text) !important;
+}
+
+body.ui-coui-17 .glass-menu-option:active,
+body.ui-coui-17 .glass-menu-option.scrub-active {
+    background: transparent !important;
+    color: var(--coui-primary-text) !important;
+    box-shadow: none !important;
+}
+
+/* ---- COUI 17 Updater View ---- */
+body.ui-coui-17:not(.glass-disabled) #view-updater #updater-info-panel.cos-updater-bottom-card,
+body.ui-coui-17 #view-updater #updater-info-panel.cos-updater-bottom-card {
+    background: var(--coui-bar) !important;
+    border: 1px solid rgba(255, 255, 255, 0.14) !important;
+    border-radius: var(--coui-radius-card) !important;
+    backdrop-filter: blur(28px) saturate(150%) !important;
+    -webkit-backdrop-filter: blur(28px) saturate(150%) !important;
+    box-shadow: 0 18px 46px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.16) !important;
+    color: var(--coui-label-primary) !important;
+}
+
+body.ui-coui-17.theme-light:not(.glass-disabled) #view-updater #updater-info-panel.cos-updater-bottom-card,
+body.ui-coui-17.theme-light #view-updater #updater-info-panel.cos-updater-bottom-card {
+    border-color: rgba(0, 0, 0, 0.08) !important;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.90) !important;
+}
+
+body.ui-coui-17 #view-updater .cos-card-status-title,
+body.ui-coui-17 #view-updater .cos-about-title {
+    color: var(--coui-label-primary) !important;
+}
+
+body.ui-coui-17 #view-updater .cos-card-version-sub,
+body.ui-coui-17 #view-updater .cos-about-body {
+    color: var(--coui-label-secondary) !important;
+}
+
+body.ui-coui-17 #view-updater .cos-about {
+    border-top-color: var(--coui-divider) !important;
+}
+
+body.ui-coui-17 #view-updater #btn-action,
+body.ui-coui-17 #view-updater .cos-btn-primary {
+    background: var(--coui-primary) !important;
+    color: var(--coui-on-primary) !important;
+}
+
+body.ui-coui-17 #view-updater .cos-btn-secondary {
+    background: var(--coui-secondary-button) !important;
+    color: var(--coui-label-primary) !important;
+}
+
+body.ui-coui-17 #view-updater.updater-card-mode .cos-updater-card-frame {
+    border-radius: var(--coui-radius-hero);
+    border: 0;
+    background: radial-gradient(115% 110% at 98% 0%, rgba(var(--rq-accent-rgb, 26, 140, 255), 0.42), transparent 60%), linear-gradient(135deg, #141923 0%, #0d1016 100%) !important;
+}
+
+body.ui-coui-17.os-ver-15 #main-split-card .card-hero-num .digit-red,
+body.ui-coui-17.os-ver-16 #main-split-card .card-hero-num .digit-red {
+    color: #FF3B3F !important;
+    -webkit-text-fill-color: #FF3B3F !important;
+}
+
+/* ---- Extras: Achievements, Theme Manager, Busy Spinner, Roles, Docs, Toasts ---- */
+body.ui-coui-17 {
+    --ach-text: var(--coui-label-primary);
+    --ach-muted: var(--coui-label-secondary);
+    --ach-glass-border: var(--coui-divider);
+    --ach-accent: var(--coui-primary);
+}
+
+body.ui-coui-17 .ach-profile {
+    background: var(--coui-card) !important;
+    border: 0 !important;
+    border-radius: var(--coui-radius-card) !important;
+    box-shadow: none !important;
+    color: var(--coui-label-primary) !important;
+}
+
+body.ui-coui-17 .ach-profile::before {
+    display: none !important;
+}
+
+body.ui-coui-17 .ach-profile .ach-games-btn {
+    background: var(--coui-primary) !important;
+    color: var(--coui-on-primary) !important;
+    border-radius: var(--coui-radius-full) !important;
+}
+
+body.ui-coui-17 .ach-profile .ach-icon-btn,
+body.ui-coui-17 .ach-profile .ach-nick-input,
+body.ui-coui-17 .ach-profile .ach-avatar-edit {
+    background: var(--coui-secondary-button) !important;
+    color: var(--coui-label-primary) !important;
+    border: 0 !important;
+}
+
+body.ui-coui-17 .ach-profile .ach-prog-bar {
+    background: var(--coui-secondary-button) !important;
+}
+
+body.ui-coui-17 .ach-profile .ach-prog-bar i {
+    background: var(--coui-primary) !important;
+}
+
+body.ui-coui-17 .theme-screen {
+    z-index: 960 !important;
+    background: var(--coui-bg) !important;
+    color: var(--coui-label-primary) !important;
+}
+
+body.ui-coui-17 #view-theme-editor.theme-screen {
+    z-index: 970 !important;
+}
+
+body.ui-coui-17 .theme-topbar {
+    background: var(--coui-bg) !important;
+    border-bottom: 1px solid var(--coui-divider) !important;
+    color: var(--coui-label-primary) !important;
+}
+
+body.ui-coui-17 .theme-icon-btn {
+    background: var(--coui-secondary-button) !important;
+    color: var(--coui-label-primary) !important;
+}
+
+body.ui-coui-17 .theme-topbar-btn,
+body.ui-coui-17 .theme-add-btn {
+    background: var(--coui-primary) !important;
+    color: var(--coui-on-primary) !important;
+    box-shadow: none !important;
+}
+
+body.ui-coui-17 .theme-add-hint,
+body.ui-coui-17 .theme-card-sub,
+body.ui-coui-17 .te-chip-label {
+    color: var(--coui-label-secondary) !important;
+}
+
+body.ui-coui-17 .theme-card {
+    background: var(--coui-card) !important;
+    border: 1px solid var(--coui-divider) !important;
+    border-radius: var(--coui-radius-card) !important;
+    color: var(--coui-label-primary) !important;
+}
+
+body.ui-coui-17 .theme-card.is-active {
+    border-color: var(--coui-primary) !important;
+}
+
+body.ui-coui-17 .theme-card.is-active .theme-card-badge,
+body.ui-coui-17 .te-tab.active,
+body.ui-coui-17 .te-chip.active {
+    background: var(--coui-primary) !important;
+    color: var(--coui-on-primary) !important;
+}
+
+body.ui-coui-17 .theme-mini-act,
+body.ui-coui-17 .te-chip,
+body.ui-coui-17 .te-edit-page-btn,
+body.ui-coui-17 .theme-name-input {
+    background: var(--coui-secondary-button) !important;
+    color: var(--coui-label-primary) !important;
+    border-color: var(--coui-divider) !important;
+}
+
+body.ui-coui-17 .theme-mini-act.primary {
+    background: var(--coui-secondary) !important;
+    color: var(--coui-primary-text) !important;
+}
+
+body.ui-coui-17 .theme-mini-act.danger {
+    background: var(--coui-error-container) !important;
+    color: var(--coui-on-error-container) !important;
+}
+
+body.ui-coui-17 .te-main,
+body.ui-coui-17 .te-preview-pane,
+body.ui-coui-17 .te-wallpapers-pane,
+body.ui-coui-17 .te-tabs {
+    background: var(--coui-bg) !important;
+    color: var(--coui-label-primary) !important;
+    border-color: var(--coui-divider) !important;
+}
+
+body.ui-coui-17 .te-controls-bar {
+    background: var(--coui-surface) !important;
+    border-top: 1px solid var(--coui-divider) !important;
+    color: var(--coui-label-primary) !important;
+}
+
+body.ui-coui-17 .theme-busy-box {
+    background: var(--coui-surface-top) !important;
+    border: 1px solid var(--coui-divider) !important;
+    border-radius: var(--coui-radius-card) !important;
+}
+
+body.ui-coui-17 .theme-busy-ring {
+    border-color: color-mix(in srgb, var(--coui-primary) 22%, transparent) !important;
+    border-top-color: var(--coui-primary) !important;
+}
+
+body.ui-coui-17 .theme-busy-label {
+    color: var(--coui-label-primary) !important;
+}
+body.ui-coui-17 .dev-role-badge {
+    background: var(--coui-secondary) !important;
+    color: var(--coui-primary-text) !important;
+    border: 0 !important;
+}
+
+body.ui-coui-17 .ach-toast {
+    background: var(--coui-surface-top) !important;
+    border: 1px solid var(--coui-divider) !important;
+    border-radius: var(--coui-radius-card-list) !important;
+    color: var(--coui-label-primary) !important;
+}
+
+body.ui-coui-17 .sysprop-input {
+    background: var(--coui-card) !important;
+    border: 1px solid var(--coui-divider) !important;
+    border-radius: 16px;
+    color: var(--coui-label-primary);
+}
+
+body.ui-coui-17 .sysprop-input:focus {
+    border-color: var(--coui-primary) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body.ui-coui-17 .glass-btn,
+    body.ui-coui-17 .glass-dropdown-header,
+    body.ui-coui-17 .media-icon-btn,
+    body.ui-coui-17 #bottom-nav,
+    body.ui-coui-17 .easter-switch-track::after,
+    body.ui-coui-17 .coui-popup-travel-mask {
+        transition-duration: 0.01ms !important;
+    }
+}

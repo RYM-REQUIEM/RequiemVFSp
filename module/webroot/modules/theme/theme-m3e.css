@@ -1,0 +1,1412 @@
+/* ==========================================================================
+   NoMount Material Design 3 UI Style (ported to Ace5fix QuintFluid Engine)
+   Applies exclusively when <body> carries .ui-m3-expressive.
+   Faithful to NoMount MD3 tokens, segmented card stacks (16px/2px),
+   docked bottom navigation pill bar, borderless tonal rows, clean switches,
+   pill tonal/error buttons, outlined selectors, and M3 dialogs.
+   ========================================================================== */
+
+:root {
+    /* Light/Dark M3 palette defaults (overwritten dynamically by theme-engine.js) */
+    --md-sys-color-background: #0F1116;
+    --md-sys-color-on-background: #E4E2E6;
+    --md-sys-color-surface: #1A1C22;
+    --md-sys-color-on-surface-variant: #C4C6D0;
+    --md-sys-color-outline: #8E9099;
+    --m3e-outline-variant: #44474F;
+
+    --md-sys-color-primary: #ADC6FF;
+    --m3e-on-primary: #102F60;
+    --md-sys-color-primary-container: #2B4678;
+    --md-sys-color-on-primary-container: #D8E2FF;
+
+    --m3e-secondary: #BFC6DC;
+    --m3e-on-secondary: #293041;
+    --m3e-secondary-container: #383F52;
+    --m3e-on-secondary-container: #DCE2F9;
+
+    --m3e-tertiary: #DFBBDE;
+    --m3e-on-tertiary: #402843;
+    --m3e-tertiary-container: #583E5B;
+    --m3e-on-tertiary-container: #FCD7FA;
+
+    --m3e-surface-container-lowest: #0A0B0F;
+    --m3e-surface-container-low: #16181D;
+    --m3e-surface-container: #1C1E24;
+    --m3e-surface-container-high: #26282F;
+    --m3e-surface-container-highest: #31333B;
+    --m3e-surface-dim: #0F1116;
+    --m3e-surface-bright: #363941;
+
+    --m3e-inverse-surface: #E4E2E6;
+    --m3e-inverse-on-surface: #2F3036;
+    --m3e-inverse-primary: #455E91;
+
+    --m3e-error: #F27C75;
+    --m3e-on-error: #490E0C;
+    --m3e-error-container: #8C1D18;
+    --m3e-on-error-container: #FFDAD6;
+    --nm-nav-background: rgba(28, 30, 36, 0.78);
+
+    /* Motion */
+    --nm-ease-out: cubic-bezier(0.2, 0, 0, 1);
+    --m3e-spring-fast: cubic-bezier(0.38, 1.21, 0.22, 1.00);
+    --m3e-spring-slow: cubic-bezier(0.39, 1.29, 0.35, 1.00);
+    --m3e-dur-fast: 150ms;
+    --m3e-dur-norm: 260ms;
+
+    /* NoMount Segmented Radii */
+    --nm-segment-gap: 2px;
+    --nm-segment-inner: 2px;
+    --nm-segment-outer: 16px;
+    --nm-pill: 999px;
+}
+
+body.ui-m3-expressive {
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Roboto', 'Segoe UI', sans-serif !important;
+    background-color: var(--md-sys-color-background) !important;
+    color: var(--md-sys-color-on-background) !important;
+    --nav-bg: var(--nm-nav-background);
+    --ach-text: var(--md-sys-color-on-background);
+    --ach-muted: var(--md-sys-color-on-surface-variant);
+    --ach-glass-border: var(--m3e-outline-variant);
+    --ach-accent: var(--md-sys-color-primary);
+}
+
+/* Disable glass shaders, refraction layers & corner snow caps */
+body.ui-m3-expressive .refract-bg-blur,
+body.ui-m3-expressive .refract-tint,
+body.ui-m3-expressive .refract-rim,
+body.ui-m3-expressive .nav-glow,
+body.ui-m3-expressive .app-bg-layer,
+body.ui-m3-expressive .info-row::before,
+body.ui-m3-expressive .info-row::after,
+body.ui-m3-expressive .expandable-mount-box::before,
+body.ui-m3-expressive .expandable-mount-box::after,
+body.ui-m3-expressive .glass-dropdown-header::before,
+body.ui-m3-expressive .glass-dropdown-header::after,
+body.ui-m3-expressive .danger-zone::before,
+body.ui-m3-expressive .danger-zone::after,
+body.ui-m3-expressive .easter-switch::before,
+body.ui-m3-expressive .easter-switch::after,
+body.ui-m3-expressive .glass-control-panel::before,
+body.ui-m3-expressive .glass-control-panel::after {
+    display: none !important;
+    opacity: 0 !important;
+    animation: none !important;
+}
+
+body.ui-m3-expressive .glass-btn,
+body.ui-m3-expressive .split-card,
+body.ui-m3-expressive .unified-info-card,
+body.ui-m3-expressive .about-card,
+body.ui-m3-expressive .glass-dialog,
+body.ui-m3-expressive .glass-menu-list,
+body.ui-m3-expressive .glass-dropdown-header,
+body.ui-m3-expressive .glass-control-panel,
+body.ui-m3-expressive .splash-card,
+body.ui-m3-expressive .ach-profile,
+body.ui-m3-expressive .theme-card {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+}
+
+/* ==========================================================================
+   1. Layout & NoMount Typography
+   ========================================================================== */
+body.ui-m3-expressive .view {
+    max-width: 600px !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    padding: 16px 16px calc(92px + var(--sab, 0px)) !important;
+    gap: 8px !important;
+}
+
+body.ui-m3-expressive .page-header {
+    padding: 4px 4px 6px !important;
+    margin: 0 !important;
+}
+
+body.ui-m3-expressive .page-title,
+body.ui-m3-expressive .about-header-title {
+    font-size: 28px !important;
+    font-weight: 500 !important;
+    letter-spacing: -0.01em !important;
+    line-height: 1.2 !important;
+    margin: 0 !important;
+    padding-inline-start: 4px !important;
+    color: var(--md-sys-color-on-background) !important;
+    background: none !important;
+    -webkit-text-fill-color: currentColor !important;
+}
+
+body.ui-m3-expressive .info-section-title,
+body.ui-m3-expressive .about-dev-title {
+    display: block !important;
+    font-size: 14px !important;
+    font-weight: 500 !important;
+    letter-spacing: 0.01em !important;
+    text-transform: none !important;
+    color: var(--md-sys-color-primary) !important;
+    margin: 12px 0 4px 12px !important;
+}
+
+/* ==========================================================================
+   2. Hero Card (#main-split-card) — Clean M3 16px Container + Outlined/Tonal Bar
+   ========================================================================== */
+html body.ui-m3-expressive:not(#_) #main-split-card.split-card {
+    border-radius: var(--nm-segment-outer) !important;
+    background: var(--m3e-surface-container) !important;
+    border: 1px solid color-mix(in srgb, var(--m3e-outline-variant) 55%, transparent) !important;
+    box-shadow: none !important;
+    margin: 0 !important;
+    overflow: hidden !important;
+    transition: border-radius var(--m3e-dur-norm) var(--nm-ease-out);
+}
+
+html body.ui-m3-expressive:not(#_) #main-split-card.m3e-dd-open {
+    overflow: visible !important;
+}
+
+html body.ui-m3-expressive:not(#_) #main-split-card .split-card-top {
+    border-radius: var(--nm-segment-outer) !important;
+    min-height: 220px !important;
+    background-color: var(--m3e-surface-container) !important;
+}
+
+html body.ui-m3-expressive:not(#_) #main-split-card.m3e-dd-open .split-card-top {
+    overflow: visible !important;
+}
+
+body.ui-m3-expressive #main-card-media {
+    border-radius: var(--nm-segment-outer) !important;
+}
+
+/* Top corner M3 badges */
+body.ui-m3-expressive .version-badge,
+body.ui-m3-expressive .card-beta-badge {
+    border-radius: 8px !important;
+    padding: 5px 10px !important;
+    font-size: 12px !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.02em;
+    background: var(--m3e-surface-container-highest) !important;
+    color: var(--md-sys-color-on-background) !important;
+    border: 1px solid color-mix(in srgb, var(--m3e-outline-variant) 65%, transparent) !important;
+    box-shadow: none !important;
+}
+
+body.ui-m3-expressive .version-badge span {
+    color: var(--md-sys-color-on-background) !important;
+}
+
+body.ui-m3-expressive .card-beta-badge {
+    background: var(--m3e-secondary-container) !important;
+    color: var(--m3e-on-secondary-container) !important;
+    border-color: transparent !important;
+}
+
+/* Preserve OOS hero artwork legibility */
+body.ui-m3-expressive.os-ver-17 #main-split-card .card-hero-num,
+body.ui-m3-expressive.os-ver-17 #main-split-card .card-hero-os,
+body.ui-m3-expressive.os-ver-17 #main-split-card .card-hero-device,
+body.ui-m3-expressive.os-ver-16 #main-split-card .card-hero-num,
+body.ui-m3-expressive.os-ver-16 #main-split-card .card-hero-os,
+body.ui-m3-expressive.os-ver-16 #main-split-card .card-hero-device,
+body.ui-m3-expressive.os-ver-15 #main-split-card .card-hero-num,
+body.ui-m3-expressive.os-ver-15 #main-split-card .card-hero-os,
+body.ui-m3-expressive.os-ver-15 #main-split-card .card-hero-device {
+    color: #FFFFFF !important;
+    -webkit-text-fill-color: #FFFFFF !important;
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.45);
+}
+
+body.ui-m3-expressive.os-ver-15 #main-split-card .card-hero-num .digit-red,
+body.ui-m3-expressive.os-ver-16 #main-split-card .card-hero-num .digit-red {
+    color: #FF3B3F !important;
+    -webkit-text-fill-color: #FF3B3F !important;
+}
+
+/* Mode Selector inside Hero — NoMount rounded tonal trigger */
+body.ui-m3-expressive #mount-dropdown {
+    width: min(calc(100% - 24px), 360px) !important;
+}
+
+body.ui-m3-expressive #mount-dropdown .glass-dropdown-header {
+    background: var(--m3e-surface-container-highest) !important;
+    background-image: none !important;
+    color: var(--md-sys-color-on-background) !important;
+    border: 1px solid var(--m3e-outline-variant) !important;
+    border-radius: 12px !important;
+    min-height: 48px !important;
+    height: auto !important;
+    padding: 0 14px !important;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.16) !important;
+    font-size: 14px !important;
+    font-weight: 500 !important;
+    transition: border-radius var(--m3e-dur-fast) var(--nm-ease-out),
+                transform var(--m3e-dur-fast) var(--m3e-spring-fast),
+                background-color var(--m3e-dur-fast) ease;
+}
+
+body.ui-m3-expressive #mount-dropdown.open .glass-dropdown-header {
+    background: var(--m3e-surface-container-highest) !important;
+    color: var(--md-sys-color-on-background) !important;
+    border-color: var(--md-sys-color-primary) !important;
+    box-shadow: inset 0 0 0 1px var(--md-sys-color-primary), 0 2px 8px rgba(0, 0, 0, 0.16) !important;
+}
+
+body.ui-m3-expressive #mount-dropdown.open .dropdown-arrow {
+    color: var(--md-sys-color-primary) !important;
+}
+
+body.ui-m3-expressive #mount-dropdown .glass-dropdown-header:active,
+body.ui-m3-expressive #mount-dropdown .glass-dropdown-header.m3e-pressed {
+    transform: scale(0.975);
+}
+
+/* Hero dropdown opens cleanly upward above the trigger */
+body.ui-m3-expressive #mount-dropdown .glass-menu-list,
+body.ui-m3-expressive #mount-dropdown .glass-menu-list.up {
+    top: auto !important;
+    bottom: calc(100% + 8px) !important;
+    z-index: 950 !important;
+    transform-origin: bottom center !important;
+}
+
+/* Hide / Show UI action button */
+body.ui-m3-expressive #btn-hide-ui {
+    background: var(--m3e-secondary-container) !important;
+    background-image: none !important;
+    color: var(--m3e-on-secondary-container) !important;
+    border: 0 !important;
+    border-radius: 16px !important;
+    min-height: 40px !important;
+    box-shadow: none !important;
+}
+
+body.ui-m3-expressive #btn-hide-ui:active,
+body.ui-m3-expressive #btn-hide-ui.m3e-pressed {
+    transform: scale(0.96);
+}
+
+/* ==========================================================================
+   3. Status / Quote Card & Hot Apply Card (.home-status-card aesthetic)
+   ========================================================================== */
+html body.ui-m3-expressive:not(#_) #splash-card.splash-card {
+    background: var(--m3e-secondary-container) !important;
+    background-image: none !important;
+    color: var(--m3e-on-secondary-container) !important;
+    border: 0 !important;
+    border-radius: var(--nm-segment-outer) !important;
+    box-shadow: none !important;
+    padding: 14px 16px !important;
+    min-height: 56px;
+}
+
+html body.ui-m3-expressive:not(#_) #splash-card .splash-text {
+    color: var(--m3e-on-secondary-container) !important;
+    font-size: 14px !important;
+    font-weight: 500 !important;
+}
+
+html body.ui-m3-expressive:not(#_) #nomount-card.unified-info-card {
+    background: var(--m3e-surface-container) !important;
+    background-image: none !important;
+    border: 0 !important;
+    border-radius: var(--nm-segment-outer) !important;
+    padding: 16px !important;
+    gap: 8px !important;
+    box-shadow: none !important;
+    color: var(--md-sys-color-on-background) !important;
+}
+
+html body.ui-m3-expressive:not(#_) #nomount-card .info-divider {
+    display: block !important;
+    height: 1px !important;
+    background: var(--m3e-surface-container-highest) !important;
+    margin: 4px 0 !important;
+}
+
+html body.ui-m3-expressive:not(#_) #nomount-card .info-row {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    padding: 2px 0 !important;
+    background: transparent !important;
+    min-height: 0 !important;
+}
+
+html body.ui-m3-expressive:not(#_) #nomount-card #nm-status-badge {
+    border-radius: 6px !important;
+    padding: 4px 10px !important;
+    font-size: 12px !important;
+    font-weight: 600 !important;
+    background: var(--m3e-secondary-container) !important;
+    color: var(--m3e-on-secondary-container) !important;
+    border: 0 !important;
+}
+
+html body.ui-m3-expressive:not(#_) :is(#btn-nomount-hot,#btn-telegram,#btn-donate) {
+    background: var(--md-sys-color-primary-container) !important;
+    color: var(--md-sys-color-on-primary-container) !important;
+    border: 0 !important;
+    border-radius: 20px !important;
+    min-height: 40px !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    box-shadow: none !important;
+}
+
+/* ==========================================================================
+   4. NoMount Signature Vertical Segmented List ([data-theme-el="mount-info-card"])
+      2px gap, 16px outer radius, 2px inner seams, 16px/14px stacked hierarchy
+   ========================================================================== */
+html body.ui-m3-expressive:not(#_) #view-mount [data-theme-el="mount-info-card"] {
+    background: transparent !important;
+    background-image: none !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    border-radius: var(--nm-segment-outer) !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: var(--nm-segment-gap) !important;
+}
+
+html body.ui-m3-expressive:not(#_) #view-mount [data-theme-el="mount-info-card"] .info-divider {
+    display: none !important;
+}
+
+html body.ui-m3-expressive:not(#_) #view-mount [data-theme-el="mount-info-card"] .info-row {
+    background: var(--m3e-surface-container) !important;
+    border: 0 !important;
+    border-radius: var(--nm-segment-inner) !important;
+    min-height: 68px !important;
+    padding: 12px 16px !important;
+    margin: 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    justify-content: center !important;
+    gap: 3px !important;
+    transition: transform 0.14s var(--nm-ease-out), background-color 0.15s ease !important;
+}
+
+html body.ui-m3-expressive:not(#_) #view-mount [data-theme-el="mount-info-card"] .info-row:active {
+    transform: scale(0.975);
+    background: var(--m3e-surface-container-high) !important;
+}
+
+html body.ui-m3-expressive:not(#_) #view-mount [data-theme-el="mount-info-card"] .info-label {
+    font-size: 16px !important;
+    font-weight: 500 !important;
+    color: var(--md-sys-color-on-background) !important;
+    line-height: 1.25 !important;
+}
+
+html body.ui-m3-expressive:not(#_) #view-mount [data-theme-el="mount-info-card"] .info-val {
+    font-size: 14px !important;
+    font-weight: 400 !important;
+    color: var(--md-sys-color-on-surface-variant) !important;
+    line-height: 1.35 !important;
+    text-align: left !important;
+    white-space: normal !important;
+    word-break: break-word !important;
+}
+
+html body.ui-m3-expressive:not(#_) #view-mount [data-theme-el="mount-info-card"] .expandable-mount-box {
+    background: var(--m3e-surface-container) !important;
+    border: 0 !important;
+    border-radius: var(--nm-segment-inner) !important;
+    min-height: 60px !important;
+    padding: 14px 16px !important;
+    margin: 0 !important;
+    transition: transform 0.14s var(--nm-ease-out), background-color 0.15s ease !important;
+}
+
+html body.ui-m3-expressive:not(#_) #view-mount [data-theme-el="mount-info-card"] .expandable-mount-box:not(.open):active {
+    transform: scale(0.985);
+    background: var(--m3e-surface-container-high) !important;
+}
+
+html body.ui-m3-expressive:not(#_) #view-mount [data-theme-el="mount-info-card"] .nm-seg-first {
+    border-top-left-radius: var(--nm-segment-outer) !important;
+    border-top-right-radius: var(--nm-segment-outer) !important;
+}
+
+html body.ui-m3-expressive:not(#_) #view-mount [data-theme-el="mount-info-card"] .nm-seg-last {
+    border-bottom-left-radius: var(--nm-segment-outer) !important;
+    border-bottom-right-radius: var(--nm-segment-outer) !important;
+}
+
+body.ui-m3-expressive .mount-count-pill {
+    background: var(--m3e-secondary-container) !important;
+    color: var(--m3e-on-secondary-container) !important;
+    border-radius: 8px !important;
+    padding: 4px 10px !important;
+    font-size: 12px !important;
+    font-weight: 600 !important;
+}
+
+body.ui-m3-expressive .mount-arrow {
+    color: var(--md-sys-color-on-surface-variant) !important;
+}
+
+/* NoMount-style segmented mount paths list inside #mount-paths-box */
+html body.ui-m3-expressive:not(#_) #mount-paths-box.open .expandable-mount-body {
+    max-height: 360px !important;
+    overflow-y: auto !important;
+    margin-top: 12px !important;
+    padding-top: 10px !important;
+    border-top: 1px solid var(--m3e-outline-variant) !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: var(--nm-segment-gap) !important;
+}
+
+html body.ui-m3-expressive:not(#_) #mount-subpaths-container .mount-path-tag {
+    background: var(--m3e-surface-container-high) !important;
+    border: 0 !important;
+    border-radius: var(--nm-segment-inner) !important;
+    min-height: 46px !important;
+    padding: 10px 12px !important;
+    margin: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 10px !important;
+    font-size: 13.5px !important;
+    font-weight: 500 !important;
+    color: var(--md-sys-color-on-background) !important;
+    line-height: 1.35 !important;
+    transition: background-color 0.15s ease !important;
+}
+
+html body.ui-m3-expressive:not(#_) #mount-subpaths-container .mount-path-tag::before {
+    display: none !important;
+    content: none !important;
+}
+
+html body.ui-m3-expressive:not(#_) #mount-subpaths-container .mount-path-tag:first-child {
+    border-top-left-radius: 12px !important;
+    border-top-right-radius: 12px !important;
+}
+
+html body.ui-m3-expressive:not(#_) #mount-subpaths-container .mount-path-tag:last-child {
+    border-bottom-left-radius: 12px !important;
+    border-bottom-right-radius: 12px !important;
+}
+
+html body.ui-m3-expressive:not(#_) #mount-subpaths-container .mount-path-tag:only-child {
+    border-radius: 12px !important;
+}
+
+body.ui-m3-expressive #mount-subpaths-container .mount-mechanism-badges {
+    display: inline-flex !important;
+    flex-wrap: wrap !important;
+    justify-content: flex-end !important;
+    gap: 4px !important;
+    flex-shrink: 0 !important;
+}
+
+body.ui-m3-expressive #mount-subpaths-container .mount-mechanism-badge {
+    border-radius: 6px !important;
+    padding: 3px 7px !important;
+    font-size: 11px !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.01em !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    background: var(--m3e-secondary-container) !important;
+    color: var(--m3e-on-secondary-container) !important;
+}
+
+body.ui-m3-expressive #mount-subpaths-container .mount-mechanism-badge.meta,
+body.ui-m3-expressive #mount-subpaths-container .mount-mechanism-badge.overlay_xattr {
+    background: var(--md-sys-color-primary-container) !important;
+    color: var(--md-sys-color-on-primary-container) !important;
+}
+
+body.ui-m3-expressive .mount-path-chip {
+    background: var(--m3e-surface-container-highest) !important;
+    color: var(--md-sys-color-on-background) !important;
+    border: 0 !important;
+    border-radius: 8px !important;
+    font-size: 12px !important;
+}
+
+/* ==========================================================================
+   5. Danger Zone — Clean Full-Width NoMount Tonal / Error Pill Buttons
+   ========================================================================== */
+html body.ui-m3-expressive:not(#_) .danger-zone {
+    background: transparent !important;
+    background-image: none !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    padding: 6px 0 0 !important;
+    margin-top: 4px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 8px !important;
+}
+
+body.ui-m3-expressive .danger-zone h3 {
+    color: var(--m3e-error) !important;
+    font-size: 14px !important;
+    font-weight: 500 !important;
+    letter-spacing: 0.01em !important;
+    text-transform: none !important;
+    margin: 4px 0 2px 12px !important;
+}
+
+body.ui-m3-expressive .danger-zone button.danger {
+    min-height: 44px !important;
+    border-radius: 20px !important;
+    border: 0 !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    box-shadow: none !important;
+    background: var(--m3e-error-container) !important;
+    color: var(--m3e-on-error-container) !important;
+    transition: transform 0.14s var(--nm-ease-out), opacity 0.15s ease !important;
+}
+
+body.ui-m3-expressive .danger-zone button.danger:last-of-type {
+    background: var(--m3e-error) !important;
+    color: var(--m3e-on-error) !important;
+}
+
+body.ui-m3-expressive .danger-zone button.danger:active,
+body.ui-m3-expressive .danger-zone button.danger.m3e-pressed {
+    transform: scale(0.975) !important;
+    opacity: 0.92 !important;
+}
+
+/* ==========================================================================
+   6. Menus & Outlined Dropdown Options (NoMount .custom-select-menu + segmented)
+   ========================================================================== */
+html body.ui-m3-expressive:not(#_) .glass-menu-list {
+    background: var(--m3e-surface-container) !important;
+    background-image: none !important;
+    border: 1px solid color-mix(in srgb, var(--m3e-outline-variant) 55%, transparent) !important;
+    border-radius: 16px !important;
+    padding: 8px !important;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.32) !important;
+}
+
+body.ui-m3-expressive.theme-light .glass-menu-list {
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.14) !important;
+}
+
+body.ui-m3-expressive .glass-menu-list .menu-glow {
+    display: none !important;
+}
+
+html body.ui-m3-expressive:not(#_) #dropdown-list.glass-menu-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--nm-segment-gap) !important;
+}
+
+body.ui-m3-expressive #dropdown-list .dropdown-menu-header {
+    padding: 4px 6px 8px !important;
+    margin-bottom: 4px !important;
+    border-bottom: 1px solid var(--m3e-outline-variant) !important;
+}
+
+body.ui-m3-expressive #dropdown-list .dropdown-menu-title {
+    font-size: 13px !important;
+    font-weight: 500 !important;
+    letter-spacing: 0.01em !important;
+    color: var(--md-sys-color-primary) !important;
+}
+
+body.ui-m3-expressive #dropdown-list .dropdown-close-btn {
+    width: 28px !important;
+    height: 28px !important;
+    border-radius: 50% !important;
+    background: var(--m3e-surface-container-highest) !important;
+    color: var(--md-sys-color-on-background) !important;
+    border: 0 !important;
+}
+
+body.ui-m3-expressive .glass-menu-option,
+body.ui-m3-expressive .cos-menu-item {
+    border-radius: 8px !important;
+    color: var(--md-sys-color-on-background) !important;
+    font-size: 14px !important;
+    font-weight: 400 !important;
+    padding: 11px 14px !important;
+}
+
+html body.ui-m3-expressive:not(#_) #dropdown-list .glass-menu-option {
+    background: var(--m3e-surface-container-high) !important;
+    border-radius: var(--nm-segment-inner) !important;
+    min-height: 46px !important;
+    padding: 12px 14px !important;
+    font-size: 14.5px !important;
+    font-weight: 500 !important;
+    color: var(--md-sys-color-on-background) !important;
+    transition: background-color 0.14s ease, transform 0.12s var(--nm-ease-out) !important;
+}
+
+html body.ui-m3-expressive:not(#_) #dropdown-list .glass-menu-option:nth-child(2) {
+    border-top-left-radius: 12px !important;
+    border-top-right-radius: 12px !important;
+}
+
+html body.ui-m3-expressive:not(#_) #dropdown-list .glass-menu-option:nth-last-child(2) {
+    border-bottom-left-radius: 12px !important;
+    border-bottom-right-radius: 12px !important;
+}
+
+body.ui-m3-expressive .glass-menu-option:hover,
+body.ui-m3-expressive .cos-menu-item:hover {
+    background: var(--m3e-surface-container-highest) !important;
+}
+
+body.ui-m3-expressive .glass-menu-option.selected,
+body.ui-m3-expressive #dropdown-list .glass-menu-option.selected,
+body.ui-m3-expressive .cos-menu-item.active {
+    background: var(--m3e-secondary-container) !important;
+    color: var(--m3e-on-secondary-container) !important;
+    font-weight: 600 !important;
+}
+
+body.ui-m3-expressive #dropdown-list .dropdown-menu-footer {
+    border-top: 0 !important;
+    padding: 8px 0 2px !important;
+    margin-top: 2px !important;
+}
+
+body.ui-m3-expressive #dropdown-list #btn-apply-mode {
+    min-height: 42px !important;
+    border-radius: 20px !important;
+    background: var(--md-sys-color-primary) !important;
+    color: var(--m3e-on-primary) !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+}
+
+body.ui-m3-expressive #dropdown-list #btn-apply-mode:active,
+body.ui-m3-expressive #dropdown-list #btn-apply-mode.m3e-pressed {
+    transform: scale(0.975) !important;
+}
+
+/* ==========================================================================
+   7. Docked Full-Width NoMount Navigation Bar (#bottom-nav)
+   ========================================================================== */
+html body.ui-m3-expressive:not(#_) #bottom-nav.bottom-nav {
+    position: fixed !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    transform: none !important;
+    width: 100% !important;
+    max-width: none !important;
+    height: calc(74px + var(--sab, 0px)) !important;
+    padding: 0 8px var(--sab, 0px) !important;
+    margin: 0 !important;
+    border-radius: 0 !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    background: var(--nm-nav-background) !important;
+    background-image: none !important;
+    backdrop-filter: blur(6px) !important;
+    -webkit-backdrop-filter: blur(6px) !important;
+    display: flex !important;
+    justify-content: space-evenly !important;
+    align-items: center !important;
+    gap: 4px !important;
+    z-index: 250 !important;
+}
+
+body.ui-m3-expressive #bottom-nav .nav-item {
+    position: relative !important;
+    flex: 0 1 76px !important;
+    min-width: 64px !important;
+    height: 64px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border-radius: 12px !important;
+    background: transparent !important;
+    color: var(--md-sys-color-on-surface-variant) !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 0 !important;
+    transition: transform 0.14s var(--nm-ease-out), color 0.15s ease !important;
+}
+
+/* Pill indicator behind active tab icon */
+body.ui-m3-expressive #bottom-nav .nav-item::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 64px;
+    height: 34px;
+    border-radius: var(--nm-pill);
+    background: var(--m3e-secondary-container);
+    opacity: 0;
+    transform: translate(-50%, -50%) scaleX(0.55);
+    transition: opacity 0.2s ease, transform 0.22s var(--nm-ease-out);
+    pointer-events: none;
+    z-index: 0;
+}
+
+body.ui-m3-expressive #bottom-nav:not(.with-labels) .nav-item.active {
+    color: var(--m3e-on-secondary-container) !important;
+    justify-content: center !important;
+    padding-top: 0 !important;
+}
+
+body.ui-m3-expressive #bottom-nav .nav-item.active::before {
+    opacity: 1;
+    transform: translate(-50%, -50%) scaleX(1);
+}
+
+body.ui-m3-expressive #bottom-nav.with-labels .nav-item::before {
+    top: 4px;
+    transform: translateX(-50%) scaleX(0.55);
+}
+
+body.ui-m3-expressive #bottom-nav.with-labels .nav-item.active::before {
+    transform: translateX(-50%) scaleX(1);
+}
+
+body.ui-m3-expressive #bottom-nav .nav-item:active,
+body.ui-m3-expressive #bottom-nav .nav-item.m3e-pressed {
+    transform: scale(0.95);
+}
+
+body.ui-m3-expressive #bottom-nav .nav-item .nav-icon {
+    position: relative;
+    z-index: 1;
+    width: 24px !important;
+    height: 24px !important;
+    stroke: currentColor !important;
+    transition: transform 0.18s var(--nm-ease-out);
+}
+
+body.ui-m3-expressive #bottom-nav.with-labels .nav-item {
+    justify-content: flex-start !important;
+    padding-top: 9px !important;
+}
+
+body.ui-m3-expressive #bottom-nav.with-labels .nav-item.active {
+    color: var(--m3e-on-secondary-container) !important;
+}
+
+body.ui-m3-expressive #bottom-nav.with-labels .nav-item .nav-label {
+    position: relative;
+    z-index: 1;
+    font-size: 12px !important;
+    font-weight: 600 !important;
+    color: inherit !important;
+    max-height: 18px !important;
+    margin-top: 9px !important;
+    opacity: 1 !important;
+}
+
+/* ==========================================================================
+   8. Controls: NoMount Switches (No Checkmark), Sliders & Buttons
+   ========================================================================== */
+body.ui-m3-expressive .easter-switch,
+body.ui-m3-expressive .m3-switch {
+    width: 52px !important;
+    height: 32px !important;
+    flex: 0 0 52px !important;
+    display: inline-block;
+    position: relative;
+}
+
+body.ui-m3-expressive .easter-switch-track,
+body.ui-m3-expressive .m3-switch-track {
+    width: 52px !important;
+    height: 32px !important;
+    border-radius: 16px !important;
+    background: var(--m3e-surface-container-highest) !important;
+    border: 2px solid var(--md-sys-color-outline) !important;
+    box-shadow: none !important;
+    position: relative;
+    display: block;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+body.ui-m3-expressive .easter-switch-track::after,
+body.ui-m3-expressive .m3-switch-track::after,
+body.ui-m3-expressive .m3-switch-thumb {
+    content: "";
+    position: absolute !important;
+    top: 4px !important;
+    left: 4px !important;
+    width: 20px !important;
+    height: 20px !important;
+    border-radius: 50% !important;
+    background: var(--md-sys-color-outline) !important;
+    transform: translate3d(0, 0, 0) scale(0.8) !important;
+    box-shadow: none !important;
+    transition: transform 0.2s var(--m3e-spring-fast), background-color 0.2s ease !important;
+}
+
+/* Remove any checkmarks/icons inside switch thumb for NoMount clean circle */
+body.ui-m3-expressive .easter-switch-track::before,
+body.ui-m3-expressive .m3-switch-track::before,
+body.ui-m3-expressive .m3-switch-thumb::before,
+body.ui-m3-expressive .m3-switch-thumb::after {
+    display: none !important;
+    content: none !important;
+}
+
+body.ui-m3-expressive .easter-switch input:checked + .easter-switch-track,
+body.ui-m3-expressive .m3-switch input:checked + .m3-switch-track {
+    background: var(--md-sys-color-primary) !important;
+    border-color: var(--md-sys-color-primary) !important;
+}
+
+body.ui-m3-expressive .easter-switch input:checked + .easter-switch-track::after,
+body.ui-m3-expressive .m3-switch input:checked + .m3-switch-track::after,
+body.ui-m3-expressive .m3-switch input:checked + .m3-switch-track .m3-switch-thumb {
+    content: "" !important;
+    font-size: 0 !important;
+    transform: translate3d(20px, 0, 0) scale(1.2) !important;
+    background: var(--m3e-on-primary) !important;
+}
+
+/* NoMount Range Slider (8px track + circular bordered handle) */
+body.ui-m3-expressive input[type="range"] {
+    -webkit-appearance: none !important;
+    appearance: none !important;
+    width: 100%;
+    height: 8px !important;
+    border-radius: 4px !important;
+    background: linear-gradient(
+        to right,
+        var(--md-sys-color-primary) 0%,
+        var(--md-sys-color-primary) var(--m3e-range-pct, 50%),
+        var(--m3e-surface-container-highest) var(--m3e-range-pct, 50%),
+        var(--m3e-surface-container-highest) 100%
+    ) !important;
+    outline: none !important;
+    cursor: pointer;
+}
+
+body.ui-m3-expressive input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none !important;
+    width: 22px !important;
+    height: 22px !important;
+    border-radius: 50% !important;
+    background: #FFFFFF !important;
+    border: 2px solid var(--md-sys-color-outline) !important;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25) !important;
+    transition: transform 0.14s var(--nm-ease-out);
+}
+
+body.ui-m3-expressive input[type="range"]:active::-webkit-slider-thumb {
+    transform: scale(1.12);
+}
+
+body.ui-m3-expressive input[type="range"]::-moz-range-thumb {
+    width: 22px !important;
+    height: 22px !important;
+    border-radius: 50% !important;
+    background: #FFFFFF !important;
+    border: 2px solid var(--md-sys-color-outline) !important;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25) !important;
+}
+
+/* ==========================================================================
+   9. Updater View (#view-updater)
+   ========================================================================== */
+body.ui-m3-expressive #view-updater .cos-header-btn,
+body.ui-m3-expressive #view-updater .kebab-btn {
+    background: var(--m3e-surface-container-high) !important;
+    color: var(--md-sys-color-on-background) !important;
+    border: 0 !important;
+    border-radius: 50% !important;
+    box-shadow: none !important;
+    transition: transform var(--m3e-dur-fast) var(--nm-ease-out);
+}
+
+body.ui-m3-expressive #view-updater .cos-header-btn:active,
+body.ui-m3-expressive #view-updater .kebab-btn:active,
+body.ui-m3-expressive #view-updater .cos-header-btn.m3e-pressed,
+body.ui-m3-expressive #view-updater .kebab-btn.m3e-pressed {
+    transform: scale(0.92);
+}
+
+body.ui-m3-expressive #view-updater.updater-card-mode {
+    max-width: 600px !important;
+}
+
+body.ui-m3-expressive #view-updater.updater-card-mode .cos-updater-card-frame {
+    padding: 0 !important;
+    border-radius: var(--nm-segment-outer) !important;
+    border: 1px solid color-mix(in srgb, var(--m3e-outline-variant) 55%, transparent) !important;
+    box-shadow: none !important;
+    background: radial-gradient(115% 110% at 98% 0%, rgba(var(--rq-accent-rgb, 138, 116, 249), 0.42), transparent 60%), linear-gradient(135deg, #1a1824 0%, #100f16 100%) !important;
+}
+
+body.ui-m3-expressive #view-updater .cos-updater-title,
+body.ui-m3-expressive #view-updater #cos-header-title {
+    white-space: normal !important;
+    overflow: visible !important;
+    text-overflow: clip !important;
+    font-size: clamp(15px, 3.9vw, 19px) !important;
+    line-height: 1.18 !important;
+    font-weight: 500 !important;
+    margin: 0 !important;
+}
+
+body.ui-m3-expressive #view-updater.updater-card-mode #cos-header-title,
+body.ui-m3-expressive #view-updater.updater-card-mode .cos-updater-title {
+    color: var(--md-sys-color-on-background) !important;
+    text-shadow: none !important;
+}
+
+body.ui-m3-expressive #view-updater:not(.updater-card-mode) #cos-header-title,
+body.ui-m3-expressive #view-updater:not(.updater-card-mode) .cos-updater-title {
+    color: #FFFFFF !important;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.45) !important;
+}
+
+body.ui-m3-expressive #view-updater.updater-card-mode .cos-card-status-title,
+body.ui-m3-expressive #view-updater.updater-card-mode .cos-about-title {
+    color: var(--md-sys-color-on-background) !important;
+}
+
+body.ui-m3-expressive #view-updater.updater-card-mode .cos-card-version-sub,
+body.ui-m3-expressive #view-updater.updater-card-mode .cos-about-body,
+body.ui-m3-expressive #view-updater .oos-status {
+    color: var(--md-sys-color-on-surface-variant) !important;
+}
+
+body.ui-m3-expressive #view-updater .cos-updater-bottom-card {
+    background: var(--m3e-surface-container) !important;
+    border: 0 !important;
+    border-radius: var(--nm-segment-outer) !important;
+    box-shadow: none !important;
+}
+
+body.ui-m3-expressive #view-updater #btn-action,
+body.ui-m3-expressive #view-updater .cos-btn-primary {
+    background: var(--md-sys-color-primary) !important;
+    color: var(--m3e-on-primary) !important;
+    border: 0 !important;
+    border-radius: 20px !important;
+    min-height: 44px !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    box-shadow: none !important;
+}
+
+body.ui-m3-expressive #view-updater .cos-btn-secondary {
+    background: var(--m3e-secondary-container) !important;
+    color: var(--m3e-on-secondary-container) !important;
+    border: 0 !important;
+    border-radius: 20px !important;
+    min-height: 42px !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    box-shadow: none !important;
+}
+
+body.ui-m3-expressive #view-updater .updater-log-box {
+    background: var(--m3e-surface-container-low) !important;
+    border: 0 !important;
+    border-radius: 16px !important;
+    color: var(--md-sys-color-on-background) !important;
+}
+
+/* ==========================================================================
+   10. About View (#view-about), Profile & NoMount Stacked Cards
+   ========================================================================== */
+html body.ui-m3-expressive:not(#_) .about-card {
+    background: transparent !important;
+    background-image: none !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    padding: 4px 0 0 !important;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+html body.ui-m3-expressive:not(#_) .glass-control-panel {
+    background: var(--m3e-surface-container) !important;
+    background-image: none !important;
+    border: 0 !important;
+    border-radius: var(--nm-segment-outer) !important;
+    box-shadow: none !important;
+    padding: 14px 16px !important;
+    margin: 0 !important;
+    color: var(--md-sys-color-on-background) !important;
+}
+
+body.ui-m3-expressive .glass-control-panel .media-setting-row {
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 12px !important;
+}
+
+body.ui-m3-expressive .glass-control-panel .media-setting-heading {
+    min-width: 0;
+    flex: 1 1 auto;
+}
+
+body.ui-m3-expressive .glass-control-panel .media-target-icon {
+    background: var(--m3e-secondary-container) !important;
+    color: var(--m3e-on-secondary-container) !important;
+    border: 0 !important;
+    border-radius: 12px !important;
+}
+
+body.ui-m3-expressive .glass-control-panel .media-setting-status {
+    color: var(--md-sys-color-on-surface-variant) !important;
+    font-size: 13px !important;
+}
+
+/* Profile card */
+body.ui-m3-expressive .ach-profile {
+    background: var(--m3e-surface-container) !important;
+    border: 0 !important;
+    border-radius: var(--nm-segment-outer) !important;
+    box-shadow: none !important;
+    color: var(--md-sys-color-on-background) !important;
+    padding: 16px !important;
+}
+
+body.ui-m3-expressive .ach-profile::before {
+    display: none !important;
+}
+
+body.ui-m3-expressive .ach-profile .ach-icon-btn {
+    background: var(--m3e-surface-container-highest) !important;
+    color: var(--md-sys-color-on-background) !important;
+    border: 0 !important;
+}
+
+body.ui-m3-expressive .ach-profile .ach-games-btn {
+    background: var(--md-sys-color-primary-container) !important;
+    color: var(--md-sys-color-on-primary-container) !important;
+    border: 0 !important;
+    border-radius: 20px !important;
+    box-shadow: none !important;
+    font-weight: 600;
+}
+
+body.ui-m3-expressive .ach-profile .ach-avatar-edit,
+body.ui-m3-expressive .ach-profile .ach-nick-input {
+    background: var(--m3e-surface-container-highest) !important;
+    border: 0 !important;
+    color: var(--md-sys-color-on-background) !important;
+    border-radius: 12px !important;
+}
+
+body.ui-m3-expressive .ach-profile .ach-prog-bar {
+    background: var(--m3e-secondary-container) !important;
+    height: 8px !important;
+    border-radius: 4px !important;
+}
+
+body.ui-m3-expressive .ach-profile .ach-prog-bar i {
+    background: var(--md-sys-color-primary) !important;
+}
+
+/* Themes Entry Card */
+body.ui-m3-expressive .theme-entry-btn {
+    background: var(--md-sys-color-primary-container) !important;
+    color: var(--md-sys-color-on-primary-container) !important;
+    border: 0 !important;
+    border-radius: var(--nm-segment-outer) !important;
+    padding: 14px 16px !important;
+    min-height: 60px !important;
+    margin: 0 !important;
+    box-shadow: none !important;
+    transition: transform 0.14s var(--nm-ease-out) !important;
+}
+
+body.ui-m3-expressive .theme-entry-btn .theme-entry-icon {
+    background: var(--md-sys-color-primary) !important;
+    color: var(--m3e-on-primary) !important;
+    border-radius: 12px !important;
+}
+
+body.ui-m3-expressive .theme-entry-btn:active,
+body.ui-m3-expressive .theme-entry-btn.m3e-pressed {
+    transform: scale(0.975);
+}
+
+/* Module Docs button */
+body.ui-m3-expressive .module-docs-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: var(--m3e-secondary-container) !important;
+    color: var(--m3e-on-secondary-container) !important;
+    border: 0 !important;
+    border-radius: 20px !important;
+    box-shadow: none !important;
+    padding: 10px 18px !important;
+    min-height: 40px !important;
+    height: auto !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    transition: transform 0.14s var(--nm-ease-out);
+}
+
+body.ui-m3-expressive .module-docs-btn:active,
+body.ui-m3-expressive .module-docs-btn.m3e-pressed {
+    transform: scale(0.965);
+}
+
+body.ui-m3-expressive .dev-node {
+    background: var(--m3e-surface-container) !important;
+    border: 0 !important;
+    border-radius: var(--nm-segment-outer) !important;
+    color: var(--md-sys-color-on-background) !important;
+    box-shadow: none !important;
+}
+
+/* ==========================================================================
+   11. NoMount Dialogs (.md-dialog: 28px radius, 24px regular title, .btn-text)
+   ========================================================================== */
+body.ui-m3-expressive .scrim {
+    background: color-mix(in srgb, var(--md-sys-color-background) 42%, transparent) !important;
+    backdrop-filter: blur(10px) !important;
+    -webkit-backdrop-filter: blur(10px) !important;
+}
+
+html body.ui-m3-expressive:not(#_) .glass-dialog {
+    background: var(--m3e-surface-container-high) !important;
+    background-image: none !important;
+    border: 0 !important;
+    border-radius: 28px !important;
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.36) !important;
+    padding: 24px !important;
+    color: var(--md-sys-color-on-background) !important;
+}
+
+body.ui-m3-expressive.theme-light .glass-dialog {
+    box-shadow: 0 18px 44px rgba(0, 0, 0, 0.16) !important;
+}
+
+body.ui-m3-expressive .dialog-title {
+    font-size: 24px !important;
+    font-weight: 400 !important;
+    letter-spacing: 0 !important;
+    color: var(--md-sys-color-on-background) !important;
+    margin: 0 0 14px !important;
+}
+
+body.ui-m3-expressive .dialog-text {
+    color: var(--md-sys-color-on-surface-variant) !important;
+    font-size: 14px !important;
+    line-height: 1.5 !important;
+}
+
+body.ui-m3-expressive .dialog-actions button {
+    min-height: 40px;
+    padding: 10px 18px !important;
+    border-radius: 20px !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    background: transparent !important;
+    color: var(--md-sys-color-primary) !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    transition: background-color 0.16s ease, transform 0.14s var(--nm-ease-out);
+}
+
+body.ui-m3-expressive .dialog-actions button:hover {
+    background: color-mix(in srgb, var(--md-sys-color-primary) 10%, transparent) !important;
+}
+
+body.ui-m3-expressive .dialog-actions button.primary {
+    background: var(--md-sys-color-primary) !important;
+    color: var(--m3e-on-primary) !important;
+}
+
+body.ui-m3-expressive .dialog-actions button:active,
+body.ui-m3-expressive .dialog-actions button.m3e-pressed {
+    transform: scale(0.96);
+}
+
+/* Explicit Light/Dark readability for Achievements profile sub-labels & empty pill */
+body.ui-m3-expressive .ach-profile .ach-prog-row,
+body.ui-m3-expressive .ach-profile .ach-profile-sub,
+body.ui-m3-expressive .ach-profile .ach-row span {
+    color: var(--md-sys-color-on-background) !important;
+}
+
+body.ui-m3-expressive .ach-profile .ach-prog-row b,
+body.ui-m3-expressive .ach-profile .ach-chip-empty {
+    color: var(--md-sys-color-on-surface-variant) !important;
+    border-color: var(--m3e-outline-variant) !important;
+}
+
+/* Theme Manager & Live Editor readability, z-index above navbar & wrapping chips */
+body.ui-m3-expressive .theme-screen {
+    z-index: 960 !important;
+    background-color: var(--md-sys-color-background) !important;
+    color: var(--md-sys-color-on-background) !important;
+}
+
+body.ui-m3-expressive #view-theme-editor.theme-screen {
+    z-index: 970 !important;
+}
+
+body.ui-m3-expressive .te-edit-page-btn {
+    background: var(--m3e-secondary-container) !important;
+    color: var(--m3e-on-secondary-container) !important;
+}
+
+body.ui-m3-expressive .theme-topbar {
+    background: var(--md-sys-color-background) !important;
+    border-bottom: 1px solid var(--m3e-outline-variant) !important;
+    color: var(--md-sys-color-on-background) !important;
+}
+
+body.ui-m3-expressive .theme-topbar-title,
+body.ui-m3-expressive .theme-name-input {
+    color: var(--md-sys-color-on-background) !important;
+}
+
+body.ui-m3-expressive .theme-name-input {
+    background: var(--m3e-surface-container) !important;
+    border: 1px solid var(--m3e-outline-variant) !important;
+}
+
+body.ui-m3-expressive .theme-icon-btn {
+    background: var(--m3e-surface-container-high) !important;
+    color: var(--md-sys-color-on-background) !important;
+}
+
+body.ui-m3-expressive .theme-topbar-btn,
+body.ui-m3-expressive .theme-add-btn {
+    background: var(--md-sys-color-primary) !important;
+    color: var(--m3e-on-primary) !important;
+    box-shadow: none !important;
+}
+
+body.ui-m3-expressive .theme-engine-badge {
+    background: var(--m3e-secondary-container) !important;
+    color: var(--m3e-on-secondary-container) !important;
+    border: 0 !important;
+}
+
+body.ui-m3-expressive .theme-add-hint {
+    color: var(--md-sys-color-on-surface-variant) !important;
+}
+
+body.ui-m3-expressive .theme-card {
+    background: var(--m3e-surface-container) !important;
+    border: 1px solid var(--m3e-outline-variant) !important;
+    color: var(--md-sys-color-on-background) !important;
+}
+
+body.ui-m3-expressive .theme-card.is-active {
+    border-color: var(--md-sys-color-primary) !important;
+}
+
+body.ui-m3-expressive .theme-card.is-active .theme-card-badge {
+    background: var(--md-sys-color-primary) !important;
+    color: var(--m3e-on-primary) !important;
+}
+
+body.ui-m3-expressive .theme-card-name {
+    color: var(--md-sys-color-on-background) !important;
+}
+
+body.ui-m3-expressive .theme-card-sub {
+    color: var(--md-sys-color-on-surface-variant) !important;
+}
+
+body.ui-m3-expressive .theme-mini-act {
+    background: var(--m3e-surface-container-highest) !important;
+    color: var(--md-sys-color-on-background) !important;
+}
+
+body.ui-m3-expressive .theme-mini-act.primary {
+    background: var(--m3e-secondary-container) !important;
+    color: var(--m3e-on-secondary-container) !important;
+}
+
+body.ui-m3-expressive .theme-mini-act.danger {
+    background: var(--m3e-error-container) !important;
+    color: var(--m3e-on-error-container) !important;
+}
+
+body.ui-m3-expressive .te-tabs {
+    background: var(--md-sys-color-background) !important;
+    border-bottom-color: var(--m3e-outline-variant) !important;
+}
+
+body.ui-m3-expressive .te-tab {
+    color: var(--md-sys-color-on-surface-variant) !important;
+}
+
+body.ui-m3-expressive .te-tab.active {
+    background: var(--md-sys-color-primary) !important;
+    color: var(--m3e-on-primary) !important;
+    border-bottom-color: transparent !important;
+}
+
+body.ui-m3-expressive .te-main,
+body.ui-m3-expressive .te-preview-pane,
+body.ui-m3-expressive .te-wallpapers-pane {
+    background: var(--md-sys-color-background) !important;
+    color: var(--md-sys-color-on-background) !important;
+}
+
+body.ui-m3-expressive .te-controls-bar {
+    background: var(--m3e-surface-container-low) !important;
+    border-top: 1px solid var(--m3e-outline-variant) !important;
+    color: var(--md-sys-color-on-background) !important;
+}
+
+body.ui-m3-expressive #te-controls-bar .te-chip-row {
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    -webkit-overflow-scrolling: touch;
+    touch-action: pan-x;
+}
+
+body.ui-m3-expressive .te-chip-label {
+    color: var(--md-sys-color-on-surface-variant) !important;
+}
+
+body.ui-m3-expressive .te-chip,
+body.ui-m3-expressive .te-live-menu-btn,
+body.ui-m3-expressive .sysprop-input {
+    color: var(--md-sys-color-on-background) !important;
+    background: var(--m3e-surface-container) !important;
+    border-color: var(--m3e-outline-variant) !important;
+}
+
+body.ui-m3-expressive .te-chip.active,
+body.ui-m3-expressive .te-live-menu-btn.primary {
+    background: var(--md-sys-color-primary) !important;
+    color: var(--m3e-on-primary) !important;
+    border-color: transparent !important;
+}
+
+body.ui-m3-expressive .te-live-menu {
+    background: var(--m3e-surface-container-high) !important;
+    border: 0 !important;
+    border-radius: 24px !important;
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.34) !important;
+    color: var(--md-sys-color-on-background) !important;
+}
+

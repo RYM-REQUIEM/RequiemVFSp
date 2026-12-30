@@ -1,0 +1,11 @@
+﻿# Local temp / cache
+build/
+out/
+dist/
+.cache/
+__pycache__/
+.vscode/
+.idea/
+*.log
+*.tmp
+*.img

@@ -1,0 +1,59 @@
+# RequiemVFS configuration (/data/adb/reqvfs/config.toml)
+# Drop-in module overrides can also be placed in /data/adb/reqvfs/rules.d/*.toml
+# or inside a module directory as <moddir>/reqvfs.toml.
+
+[global]
+# auto | vfs | vfs-erofs | overlay | micro-bind | ignore
+default_backend = "auto"
+
+# Tier 0 priority: Tier 0A (built-in) -> Tier 0B (GKI LKM) -> Tier 0C (NoMount) -> Tier 2A (OverlayFS)
+prefer_tier0 = true
+allow_tier0_lkm = true
+allow_nomount_compat = true
+allow_tier2_fallback = true
+
+# Tier 2A staging backend: auto | erofs | tmpfs | ext4
+overlay_storage = "auto"
+
+# Pre-pack large modules into compressed EROFS at install time (0 boot cost)
+erofs_auto_pack = true
+erofs_pack_threshold_files = 48
+# auto | lz4hc | lz4 | lzma | deflate | zstd | none (validated against kernel config)
+erofs_algo = "auto"
+# 0 = codec optimal default (lz4hc=9, lzma=6, deflate=6, zstd=9)
+erofs_level = 0
+# enable fragments + ztailpacking + dedupe on GKI 6.1+ kernels
+erofs_dedupe = true
+# 0 = auto per kernel (65536 on >=6.1, 16384 on 5.15, 4096 on 5.10)
+erofs_cluster_size = 0
+
+# Zero-cost stealth & metadata consistency
+isolate_isolated_uids = true
+sync_finasu_umount_uids = true
+register_ksu_umount = true
+register_susfs = true
+stock_times = true
+spoof_stock_ino = true
+inline_symlinks = true
+copy_up = false
+protect_critical_opaque = true
+mount_source = "KSU"
+
+# Extra UIDs isolated from VFS redirections (banking/anti-cheat apps)
+isolate_uids = []
+
+# Extra custom partitions (OPLUS my_* and standard partitions are auto-detected)
+extra_partitions = []
+
+[selinux_fallback]
+# Used only when neither backing file nor stock target/parent provides a usable context
+odm/etc = "u:object_r:vendor_configs_file:s0"
+odm/firmware = "u:object_r:vendor_configs_file:s0"
+odm = "u:object_r:vendor_file:s0"
+vendor/etc = "u:object_r:vendor_configs_file:s0"
+vendor = "u:object_r:vendor_file:s0"
+default = "u:object_r:system_file:s0"
+
+# Optional lazy-armed kernel AVC rules (leave empty for 0 kretprobe overhead!)
+# [selinux_avc]
+# cameraserver vendor_file file read,open,getattr,execute
